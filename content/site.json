@@ -1,0 +1,81 @@
+{
+  "name": "喻诗媛",
+  "nameLatin": "SHIYUAN",
+  "role": "技术型 AI 产品经理",
+  "tagline": "用 AI，把想法变成现实。",
+  "subline": "中南大学电子信息硕士 · 2028 届",
+  "focus": [
+    "AI 产品设计",
+    "大模型应用",
+    "AI Builder"
+  ],
+  "status": "寻找 AI 产品经理实习",
+  "availability": "可即刻到岗 · 每周 5 天 · 城市不限",
+  "location": "长沙",
+  "contact": {
+    "email": "yushiyuan888@outlook.com",
+    "phone": "150-2540-6950",
+    "wechat": "150-2540-6950"
+  },
+  "resume": {
+    "pdf": "/resume.pdf",
+    "updated": "2026-12",
+    "note": "简历仍在迭代；站内展示与 PDF 同源。"
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Mingyu92",
+      "note": "公开仓库"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:yushiyuan888@outlook.com"
+    }
+  ],
+  "marquee": [
+    "用 AI，把想法变成现实",
+    "近四年算法竞赛教学",
+    "累计指导约 200 名学生",
+    "SCI 一区 TOP 第一作者",
+    "ICPC 中国西北省赛金牌",
+    "AI × HUMAN"
+  ],
+  "nav": [
+    {
+      "href": "/",
+      "label": "HOME",
+      "cn": "首页"
+    },
+    {
+      "href": "/about",
+      "label": "ABOUT",
+      "cn": "关于"
+    },
+    {
+      "href": "/works",
+      "label": "WORKS",
+      "cn": "项目"
+    },
+    {
+      "href": "/lab",
+      "label": "AI LAB",
+      "cn": "实验室"
+    },
+    {
+      "href": "/honors",
+      "label": "HONORS",
+      "cn": "荣誉"
+    },
+    {
+      "href": "/ask",
+      "label": "ASK ME",
+      "cn": "问问我"
+    },
+    {
+      "href": "/contact",
+      "label": "CONTACT",
+      "cn": "联系"
+    }
+  ]
+}

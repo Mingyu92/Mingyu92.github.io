@@ -1,0 +1,437 @@
+{
+  "source": "喻花花获奖统计 (1).xlsx",
+  "generated": "2026-12-15",
+  "note": "由 scripts/import_honors.py 从获奖统计表生成。2026-12-15 人工核对全部 20 张证书图片并按证书内容重新对应到获奖记录（源表图片锚点与行错位；重跑导入脚本前需先修正源表）。",
+  "records": [
+    {
+      "id": "H-39",
+      "title": "优秀毕业生",
+      "date": "2025-03",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "merit",
+      "rank": 1.0,
+      "images": []
+    },
+    {
+      "id": "H-38",
+      "title": "中国大学生程序设计竞赛重庆站-铜牌",
+      "date": "2024-11",
+      "issuer": "中国大学生程序设计竞赛组委会",
+      "category": "competition",
+      "level": "bronze",
+      "rank": 2,
+      "images": []
+    },
+    {
+      "id": "H-36",
+      "title": "桂林银行一等奖学金",
+      "date": "2024-09",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "first",
+      "rank": 4,
+      "images": []
+    },
+    {
+      "id": "H-34",
+      "title": "国家励志奖学金",
+      "date": "2024-09",
+      "issuer": "广西壮族自治区教育厅",
+      "category": "scholarship",
+      "level": "record",
+      "rank": 0.5,
+      "images": []
+    },
+    {
+      "id": "H-35",
+      "title": "广西师范大学校级五好学生",
+      "date": "2024-09",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-37",
+      "title": "独秀之星奖学金",
+      "date": "2024-09",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-33",
+      "title": "2024睿智机器人开发者大赛(RAICOM)国家三等奖",
+      "date": "2024-08",
+      "issuer": "工业和信息化部人才交流中心",
+      "category": "competition",
+      "level": "third",
+      "rank": 2.1,
+      "images": []
+    },
+    {
+      "id": "H-31",
+      "title": "论文 - WTIPPTD: Weight-Based Trust Identification for Privacy-Preserving Truth Discovery in MCS",
+      "date": "2024-07",
+      "issuer": "IEEE Internet of Things Journal",
+      "category": "research",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-32",
+      "title": "软著 - 家庭药品管理与共享平台系统 V1.0",
+      "date": "2024-07",
+      "issuer": "中华人民共和国国家版权局",
+      "category": "research",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-29",
+      "title": "第十五届蓝桥杯全国软件和信息技术专业人才大赛 全国三等奖",
+      "date": "2024-06",
+      "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
+      "category": "competition",
+      "level": "third",
+      "rank": 2.1,
+      "images": []
+    },
+    {
+      "id": "H-30",
+      "title": "大创 - 数字教育资源安全交易区块链系统研究",
+      "date": "2024-06",
+      "issuer": "广西师范大学",
+      "category": "research",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-28",
+      "title": "第七届广西大学生程序设计竞赛 金牌",
+      "date": "2024-05",
+      "issuer": "第七届广西大学生程序设计大赛组织委员会",
+      "category": "competition",
+      "level": "gold",
+      "rank": 6,
+      "images": []
+    },
+    {
+      "id": "H-26",
+      "title": "第十五届蓝桥杯全国软件和信息技术专业人才大赛 省级一等奖",
+      "date": "2024-04",
+      "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
+      "category": "competition",
+      "level": "first",
+      "rank": 4.5,
+      "images": []
+    },
+    {
+      "id": "H-27",
+      "title": "中国高校计算机大赛-团体天梯赛-广西壮族自治区-团队二等奖",
+      "date": "2024-04",
+      "issuer": "全国高等学校计算机教育研究会",
+      "category": "competition",
+      "level": "second",
+      "rank": 2.6,
+      "images": []
+    },
+    {
+      "id": "H-25",
+      "title": "2023 校级优秀共青团员",
+      "date": "2024-04",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "merit",
+      "rank": 1.0,
+      "images": []
+    },
+    {
+      "id": "H-24",
+      "title": "The 2024 ICPC China Northwest Provincial Programming Contest 金牌",
+      "date": "2024-03",
+      "issuer": "ICPC程序设计竞赛组委会",
+      "category": "competition",
+      "level": "gold",
+      "rank": 6.3,
+      "images": [
+        "/honors/h-08-1.jpg"
+      ]
+    },
+    {
+      "id": "H-23",
+      "title": "国家励志奖学金",
+      "date": "2023-12",
+      "issuer": "广西壮族自治区教育厅",
+      "category": "scholarship",
+      "level": "record",
+      "rank": 0.5,
+      "images": [
+        "/honors/h-18-1.jpg"
+      ]
+    },
+    {
+      "id": "H-22",
+      "title": "广西师范大学校级三好学生奖学金",
+      "date": "2023-12",
+      "issuer": "广西师范大学",
+      "category": "scholarship",
+      "level": "record",
+      "rank": 0.0,
+      "images": [
+        "/honors/h-17-1.jpg"
+      ]
+    },
+    {
+      "id": "H-21",
+      "title": "中国大学生程序设计竞赛重庆站-铜牌",
+      "date": "2023-10",
+      "issuer": "中国大学生程序设计竞赛组委会",
+      "category": "competition",
+      "level": "bronze",
+      "rank": 2,
+      "images": [
+        "/honors/h-02-1.jpg"
+      ]
+    },
+    {
+      "id": "H-20",
+      "title": "第十七届ican大学生创新创业大赛华南赛区决赛三等奖",
+      "date": "2023-10",
+      "issuer": "ICAN大学生创新创业大赛组织委员会",
+      "category": "competition",
+      "level": "third",
+      "rank": 1.6,
+      "images": [
+        "/honors/h-15-1.jpg"
+      ]
+    },
+    {
+      "id": "H-18",
+      "title": "一种基于信任辨识的群智感知隐私保护真值发现方法",
+      "date": "2023-09",
+      "issuer": "",
+      "category": "research",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-19",
+      "title": "一种基于强化学习的群智感知平台工人筛选优化方法",
+      "date": "2023-09",
+      "issuer": "",
+      "category": "research",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-16",
+      "title": "第十六届中国大学生计算机设计大赛 全国三等奖",
+      "date": "2023-07",
+      "issuer": "中国大学生计算机设计大赛组织委员会",
+      "category": "competition",
+      "level": "third",
+      "rank": 2.1,
+      "images": [
+        "/honors/h-07-1.jpg"
+      ]
+    },
+    {
+      "id": "H-17",
+      "title": "2023睿智机器人开发者大赛(RAICOM) 广西赛区三等奖",
+      "date": "2023-07",
+      "issuer": "工业和信息化部人才交流中心",
+      "category": "competition",
+      "level": "third",
+      "rank": 1.6,
+      "images": [
+        "/honors/h-16-1.jpg"
+      ]
+    },
+    {
+      "id": "H-15",
+      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 全国三等奖",
+      "date": "2023-06",
+      "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
+      "category": "competition",
+      "level": "third",
+      "rank": 2.1,
+      "images": [
+        "/honors/h-04-1.jpg"
+      ]
+    },
+    {
+      "id": "H-14",
+      "title": "第六届广西大学生程序设计竞赛 三等奖",
+      "date": "2023-06",
+      "issuer": "第六届广西大学生程序设计大赛组织委员会",
+      "category": "competition",
+      "level": "third",
+      "rank": 1.6,
+      "images": [
+        "/honors/h-11-1.jpg"
+      ]
+    },
+    {
+      "id": "H-13",
+      "title": "中国高校计算机大赛 - 团体程序设计天梯赛 全国三等奖",
+      "date": "2023-05",
+      "issuer": "全国高等学校计算机教育研究会",
+      "category": "competition",
+      "level": "third",
+      "rank": 2.1,
+      "images": [
+        "/honors/h-03-1.jpg"
+      ]
+    },
+    {
+      "id": "H-12",
+      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 省级一等奖",
+      "date": "2023-04",
+      "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
+      "category": "competition",
+      "level": "first",
+      "rank": 4.5,
+      "images": [
+        "/honors/h-05-1.jpg"
+      ]
+    },
+    {
+      "id": "H-10",
+      "title": "The 2023 ICPC China Northwest Provincial Programming Contest 银牌",
+      "date": "2023-04",
+      "issuer": "ICPC程序设计竞赛组委会",
+      "category": "competition",
+      "level": "silver",
+      "rank": 3.3,
+      "images": [
+        "/honors/h-09-1.jpg"
+      ]
+    },
+    {
+      "id": "H-11",
+      "title": "全国大学生数学建模竞赛广西二等奖",
+      "date": "2023-04",
+      "issuer": "中国工业与应用数学学会",
+      "category": "competition",
+      "level": "second",
+      "rank": 3.1,
+      "images": [
+        "/honors/h-12-1.jpg"
+      ]
+    },
+    {
+      "id": "H-05",
+      "title": "第五届开源创新大赛-开源代码评注赛 全国二等奖",
+      "date": "2022-11",
+      "issuer": "中国计算机学会",
+      "category": "competition",
+      "level": "second",
+      "rank": 3.1,
+      "images": [
+        "/honors/h-13-1.jpg"
+      ]
+    },
+    {
+      "id": "H-06",
+      "title": "第五届开源创新大赛-开源代码评注赛 全国团体二等奖",
+      "date": "2022-11",
+      "issuer": "中国计算机学会",
+      "category": "competition",
+      "level": "second",
+      "rank": 3.1,
+      "images": [
+        "/honors/h-14-1.jpg"
+      ]
+    },
+    {
+      "id": "H-07",
+      "title": "2022 ICPC沈阳站国家优秀奖",
+      "date": "2022-11",
+      "issuer": "ICPC程序设计竞赛组委会",
+      "category": "competition",
+      "level": "merit",
+      "rank": 2.0,
+      "images": [
+        "/honors/h-20-1.jpg"
+      ]
+    },
+    {
+      "id": "H-08",
+      "title": "2022 ICPC合肥站国家优秀奖",
+      "date": "2022-11",
+      "issuer": "ICPC程序设计竞赛组委会",
+      "category": "competition",
+      "level": "merit",
+      "rank": 2.0,
+      "images": [
+        "/honors/h-19-1.jpg"
+      ]
+    },
+    {
+      "id": "H-09",
+      "title": "中国大学生程序设计竞赛重庆站 银奖",
+      "date": "2022-11",
+      "issuer": "中国大学生程序设计竞赛组委会",
+      "category": "competition",
+      "level": "record",
+      "rank": 0.0,
+      "images": [
+        "/honors/h-01-1.jpg"
+      ]
+    },
+    {
+      "id": "H-03",
+      "title": "第五届广西大学生程序设计竞赛 三等奖",
+      "date": "2022-06",
+      "issuer": "广西壮族自治区教育厅",
+      "category": "competition",
+      "level": "third",
+      "rank": 1.6,
+      "images": [
+        "/honors/h-10-1.jpg"
+      ]
+    },
+    {
+      "id": "H-04",
+      "title": "英语四级449",
+      "date": "2022-06",
+      "issuer": "教育部教育考试院",
+      "category": "certificate",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    },
+    {
+      "id": "H-02",
+      "title": "第十三届蓝桥杯全国软件和信息技术专业人才大赛 省级二等奖",
+      "date": "2022-05",
+      "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
+      "category": "competition",
+      "level": "second",
+      "rank": 3.1,
+      "images": [
+        "/honors/h-06-1.jpg"
+      ]
+    },
+    {
+      "id": "H-01",
+      "title": "普通话二甲",
+      "date": "2022-01",
+      "issuer": "国家语委普通话与文字应用培训测试中心",
+      "category": "certificate",
+      "level": "record",
+      "rank": 0.0,
+      "images": []
+    }
+  ]
+}

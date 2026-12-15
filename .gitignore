@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+.DS_Store
+.audit/
+*.tsbuildinfo
+# 内部文档/本地产物，不进公开仓库
+SITE-CONTENT-AUDIT.md
+CONTENT-REVISION-*.md
+qr-resume*.png
