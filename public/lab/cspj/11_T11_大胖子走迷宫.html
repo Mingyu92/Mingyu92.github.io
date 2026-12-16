@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11_T11_大胖子走迷宫</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html" class="active">T11 大胖子走迷宫</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#输入">输入</a>
+<a class="lv3" href="#输出">输出</a>
+<a class="lv3" href="#为什么是-16">为什么是 16</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-先写-时刻-t-站-r-c-合不合法">第 1 步：先写&quot;时刻 t 站 (r,c) 合不合法&quot;</a>
+<a class="lv3" href="#第-2-步-为什么每个格子只记-最早到达">第 2 步：为什么每个格子只记&quot;最早到达&quot;</a>
+<a class="lv3" href="#第-3-步-转移时-等-怎么写">第 3 步：转移时&quot;等&quot;怎么写</a>
+<a class="lv3" href="#第-4-步-用-dijkstra-推最早时刻">第 4 步：用 Dijkstra 推最早时刻</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t11-大胖子走迷宫-p8693">T11 —— 大胖子走迷宫（P8693）</h1>
+<blockquote><p>题目ID：P8693（蓝桥杯 2019 国赛 A 组）· 难度 绿偏蓝 · 时间 1000ms / 空间 131072kB</p>
+<p>本题考的是：<strong>BFS 的状态里藏了"时间"，而时间决定体型</strong></p>
+<p>一句话：人越走越瘦（<span class="math">$5\times5\to3\times3\to1\times1$</span>），<strong>早到一定不比晚到差</strong>（早到了可以在原地等，等到变瘦）。所以每个格子只记"最早到达时间"，用 Dijkstra 推。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>时刻 <span class="math">$t$</span> 的体型：<span class="math">$t&lt;k$</span> 占 <span class="math">$5\times5$</span>，<span class="math">$k\le t&lt;2k$</span> 占 <span class="math">$3\times3$</span>，<span class="math">$t\ge2k$</span> 占 <span class="math">$1\times1$</span>。
+</li>
+<li>体型 = 以所在格为中心的正方形，正方形里<strong>不能有 <code>*</code></strong>，也不能出界。
+</li>
+<li>人可以原地不动 —— 所以"早到"永远不吃亏：早到可以等到变瘦再走。
+</li>
+<li>于是 <code>d[r][c]</code> 只记最早到达时刻，转移时如果目标格现在塞不下，就等到能塞下的时刻。
+</li>
+<li>起点中心 <span class="math">$(3,3)$</span>，终点中心 <span class="math">$(n-2,n-2)$</span>（<span class="math">$1$</span> 开始数）。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p><span class="math">$n\times n$</span> 的迷宫，<code>+</code> 是空地，<code>*</code> 是障碍。小明一开始占 <span class="math">$5\times5$</span>，中心在第 <span class="math">$3$</span> 行第 <span class="math">$3$</span> 列。 每单位时间可以上下左右走一格，也可以原地不动。</p>
+<ul>
+<li>时刻 <span class="math">$k$</span> 起，体型变成 <span class="math">$3\times3$</span>；
+</li>
+<li>时刻 <span class="math">$2k$</span> 起，体型变成 <span class="math">$1\times1$</span>。
+</li>
+</ul>
+<p>问：最快多久能走到终点（中心到第 <span class="math">$n-2$</span> 行第 <span class="math">$n-2$</span> 列）？走到时是什么体型都行。</p>
+<p><span class="math">$n\le300$</span>，<span class="math">$k\le1000$</span>。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>一个会变瘦的人走迷宫，占的地方随时间变小，求最短时间。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="输入">输入</h3>
+<pre><code>9 5
++++++++++
++++++++++
++++++++++
++++++++++
++++++++++
+***+*****
++++++++++
++++++++++
++++++++++</code></pre>
+<h3 id="输出">输出</h3>
+<pre><code>16</code></pre>
+<h3 id="为什么是-16">为什么是 16</h3>
+<p>先看墙：第 6 行只有第 4 列是空的，其它全是 <code>*</code>。<strong>整个人必须从这一个格子挤过去。</strong></p>
+<p><strong>不同时刻能站的位置（以中心为准，<span class="math">$1$</span> 开始数）：</strong></p>
+<table>
+<thead><tr><th>时刻</th><th>体型</th><th>能站在哪</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><span class="math">$0\sim4$</span></td><td><span class="math">$5\times5$</span></td><td>中心行 <span class="math">$\le3$</span></td><td>中心在第 4 行，<span class="math">$5\times5$</span> 就盖到第 6 行，撞墙</td></tr>
+<tr><td><span class="math">$5\sim9$</span></td><td><span class="math">$3\times3$</span></td><td>中心行 <span class="math">$\le4$</span></td><td>中心在第 5 行，<span class="math">$3\times3$</span> 就盖到第 6 行，撞墙</td></tr>
+<tr><td><span class="math">$10$</span> 起</td><td><span class="math">$1\times1$</span></td><td>随便</td><td>一格一格，能穿过第 6 行第 4 列</td></tr>
+</tbody></table>
+<p><strong>所以最早要等到第 10 秒才能变小穿过那个缝。</strong></p>
+<p>一条最优路线（每步标时刻）：</p>
+<table>
+<thead><tr><th>时刻</th><th>位置（行,列）</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><span class="math">$(3,3)$</span></td><td>起点，体型 <span class="math">$5\times5$</span></td></tr>
+<tr><td>1</td><td><span class="math">$(3,4)$</span></td><td>往右</td></tr>
+<tr><td>1~4</td><td><span class="math">$(3,4)$</span></td><td>原地等（体型还是 <span class="math">$5\times5$</span>）</td></tr>
+<tr><td>5</td><td><span class="math">$(3,4)$</span></td><td>体型变 <span class="math">$3\times3$</span></td></tr>
+<tr><td>6</td><td><span class="math">$(4,4)$</span></td><td>往下一格（<span class="math">$3\times3$</span> 盖第 3~5 行，安全）</td></tr>
+<tr><td>6~9</td><td><span class="math">$(4,4)$</span></td><td>原地等</td></tr>
+<tr><td>10</td><td><span class="math">$(4,4)$</span></td><td>体型变 <span class="math">$1\times1$</span></td></tr>
+<tr><td>11</td><td><span class="math">$(5,4)$</span></td><td>往下</td></tr>
+<tr><td>12</td><td><span class="math">$(6,4)$</span></td><td>穿过缝</td></tr>
+<tr><td>13</td><td><span class="math">$(7,4)$</span></td><td>往下</td></tr>
+<tr><td>14</td><td><span class="math">$(7,5)$</span></td><td>往右</td></tr>
+<tr><td>15</td><td><span class="math">$(7,6)$</span></td><td>往右</td></tr>
+<tr><td>16</td><td><span class="math">$(7,7)$</span></td><td>到终点</td></tr>
+</tbody></table>
+<p><strong>为什么不能更快？</strong> 因为 6 号格子（缝）只能让 <span class="math">$1\times1$</span> 的人通过，最早第 10 秒才变 <span class="math">$1\times1$</span>， 从 <span class="math">$(4,4)$</span> 到 <span class="math">$(7,7)$</span> 至少还要 6 步 → 至少 16。</p>
+<blockquote><p><strong>一个容易算错的地方</strong>：第 10 秒刚变瘦，<strong>这一步走完是第 11 秒</strong>。 不能"第 10 秒人就出现在下一格"。这一步差 1 秒，正好把 15 和 16 分开。</p></blockquote>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-先写-时刻-t-站-r-c-合不合法">第 1 步：先写"时刻 t 站 (r,c) 合不合法"</h3>
+<pre><code>siz(t) = t &lt; k ? 5 : (t &lt; 2k ? 3 : 1)
+h = siz(t) / 2
+检查 (r-h, c-h) 到 (r+h, c+h) 这个正方形：
+    不越界，且里面没有 '*'</code></pre>
+<h3 id="第-2-步-为什么每个格子只记-最早到达">第 2 步：为什么每个格子只记"最早到达"</h3>
+<p>人能原地不动，方阵不会因为你站着而变坏（体型只会变小，原来能站的地方现在也能站）。 所以：<strong>早到的那条路，可以把晚到的所有后续都复制出来（原地等到那个时刻）</strong>。 也就是说，"早到"支配"晚到" —— 只要记最早时刻就够了。</p>
+<blockquote><p>这一步是本题最关键的想法。没有它，状态要写成 <code>(r,c,时刻)</code>，<span class="math">$300\times300\times3000$</span> 就爆了。</p></blockquote>
+<h3 id="第-3-步-转移时-等-怎么写">第 3 步：转移时"等"怎么写</h3>
+<p>从 <span class="math">$(r,c)$</span> 在时刻 <span class="math">$t$</span> 出发，想走到邻居 <span class="math">$(nr,nc)$</span>：</p>
+<ul>
+<li>如果<strong>现在</strong>（时刻 <span class="math">$t$</span>）的体型就能塞进 <span class="math">$(nr,nc)$</span>，那就马上走，到达时刻 <span class="math">$t+1$</span>；
+</li>
+<li>塞不下，就<strong>在原地等</strong>：一直等到体型变小、能塞进去为止，再走。
+<ul><li>体型只有三档，所以只需要试三个时刻：<span class="math">$t+1$</span>、<span class="math">$\max(t+1,k)$</span>、<span class="math">$\max(t+1,2k)$</span>，取第一个能塞进去的。</li></ul>
+</li>
+</ul>
+<blockquote><p>为什么用"出发时刻"的体型判断？因为第 10 秒你才变成 <span class="math">$1\times1$</span>， 第 10 秒之前你<strong>还是 <span class="math">$3\times3$</span></strong>，塞不进一格宽的缝 —— 样例给的 16 就是这么来的。</p></blockquote>
+<h3 id="第-4-步-用-dijkstra-推最早时刻">第 4 步：用 Dijkstra 推最早时刻</h3>
+<p>边权不再是 1（可能一等就是好几秒），所以用优先队列的 Dijkstra： 每次取出当前时间最小的格子，往四个方向推。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>每个格子进出一次，每次 4 个方向、每个方向检查 <span class="math">$O(25)$</span> 个格子，约 <span class="math">$300^2\times4\times25=9\times10^6$</span>，可以过。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：以为"越早越好"就不用考虑体型。</strong> 早到 + 原地等 = 晚到，所以要允许"跳时间"。 <strong>坑 2：把"等待"当成一种单独的边。</strong> 直接在转移里跳到能走的时刻更简单。 <strong>坑 3：终点写成 <span class="math">$(n-2,n-2)$</span> 但数组从 0 开始。</strong> 代码里是 <span class="math">$(n-3,n-3)$</span>。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T11：大胖子走迷宫（P8693）—— 时间决定体型，BFS 里"跳"到能过的时刻
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int n, K;
+vector&lt;string&gt; g;
+const int dx[] = {-1, 1, 0, 0}, dy[] = {0, 0, -1, 1};
+
+int siz(int t) { return t &lt; K ? 5 : (t &lt; 2 * K ? 3 : 1); }   // 时刻 t 占多大
+
+bool ok(int t, int r, int c) {                 // 时刻 t 站 (r,c) 合不合法
+    int h = siz(t) / 2;
+    if (r - h &lt; 0 || r + h &gt;= n || c - h &lt; 0 || c + h &gt;= n) return false;
+    for (int i = r - h; i &lt;= r + h; i++)
+        for (int j = c - h; j &lt;= c + h; j++)
+            if (g[i][j] == '*') return false;
+    return true;
+}
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    cin &gt;&gt; n &gt;&gt; K;
+    g.resize(n);
+    for (auto &amp;s : g) cin &gt;&gt; s;
+
+    vector&lt;vector&lt;int&gt;&gt; d(n, vector&lt;int&gt;(n, INT_MAX));
+    priority_queue&lt;tuple&lt;int, int, int&gt;, vector&lt;tuple&lt;int, int, int&gt;&gt;, greater&lt;&gt;&gt; pq;
+    d[2][2] = 0; pq.push({0, 2, 2});
+    while (!pq.empty()) {
+        auto [t, r, c] = pq.top(); pq.pop();
+        if (t != d[r][c]) continue;
+        if (r == n - 3 &amp;&amp; c == n - 3) break;
+        for (int k = 0; k &lt; 4; k++) {
+            int nr = r + dx[k], nc = c + dy[k];
+            if (nr &lt; 0 || nr &gt;= n || nc &lt; 0 || nc &gt;= n) continue;
+            // 迈这一步之前，先看"离开的时刻"能不能站进目标格；能就马上走
+            int dep = t;
+            if (!ok(dep, nr, nc)) {               // 站不进去，就在原地等体型变小
+                dep = max(t + 1, K);
+                if (!ok(dep, nr, nc)) {
+                    dep = max(dep, 2 * K);
+                    if (!ok(dep, nr, nc)) continue;
+                }
+            }
+            int t2 = dep + 1;                     // 到达目标格的时刻
+            if (t2 &lt; d[nr][nc]) { d[nr][nc] = t2; pq.push({t2, nr, nc}); }
+        }
+    }
+    cout &lt;&lt; d[n - 3][n - 3] &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>siz(t)</code>：三档体型。
+</li>
+<li><code>ok(t,r,c)</code>：暴力检查正方形，最多 25 格，很快。
+</li>
+<li>Dijkstra 的"距离"是时刻；<code>if (t != d[r][c]) continue;</code> 是常规的过期判断。
+</li>
+<li>转移里先试 <code>dep = t</code>（立刻走），不行再 <code>dep = max(t+1,k)</code>，再不行 <code>max(dep,2k)</code>。
+</li>
+<li>走到终点 <code>(n-3,n-3)</code> 就 <code>break</code>。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"第 6 行只有一个格子的缝，几秒之后才能过？"</strong> —— 第 10 秒变 <span class="math">$1\times1$</span> 之后。
+</li>
+<li><strong>"为什么每个格子只记最早时间？"</strong> —— 早到可以原地等到晚到，所以早到支配晚到。
+</li>
+<li><strong>"为什么要允许原地等？"</strong> —— 不等就永远过不了缝。
+</li>
+<li><strong>"为什么答案不是 15？"</strong> —— 第 10 秒才变瘦，走一步到第 11 秒。
+</li>
+<li><strong>"为什么用 Dijkstra 不用普通 BFS？"</strong> —— 一次转移可能要等好几秒，边权不是 1。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>体型随时间变小 → 早到不吃亏 → 每个格子记最早时刻，走不动就"等到能走"。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

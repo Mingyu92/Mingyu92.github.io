@@ -3,16 +3,17 @@ import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import HomeAsk from "@/components/HomeAsk";
 import { site, about, projects, lab, honors } from "@/lib/content";
+import type { LabDimension, LabItem } from "@/lib/types";
 
-const featuredLab = ["kg-viz", "cspj", "quiz", "personality", "workbench", "job-system"];
+const featuredLab = ["this-site", "personality", "skill-job", "feishu", "slides-engine", "cspj"];
 const featuredHonorIds = ["H-24", "H-09", "H-15", "H-23"];
 
-const CATEGORY_LABEL: Record<string, string> = {
-  research: "科研",
-  teaching: "教学",
-  product: "产品",
-  efficiency: "效率",
-};
+const labIndex = new Map<string, { item: LabItem; dimension: LabDimension }>();
+for (const dimension of lab.dimensions) {
+  for (const item of dimension.items) {
+    labIndex.set(item.id, { item, dimension });
+  }
+}
 
 const HONOR_SHORT: Record<string, string> = {
   "H-24": "ICPC 中国西北省赛 金牌",
@@ -54,8 +55,8 @@ export default function HomePage() {
   const competitionCount = records.filter((r) => r.category === "competition").length;
   const researchCount = records.filter((r) => r.category === "research").length;
   const labCases = featuredLab
-    .map((id) => lab.cases.find((c) => c.id === id))
-    .filter((c): c is (typeof lab.cases)[number] => Boolean(c));
+    .map((id) => labIndex.get(id))
+    .filter((entry): entry is { item: LabItem; dimension: LabDimension } => Boolean(entry));
   const featuredHonors = featuredHonorIds
     .map((id) => records.find((r) => r.id === id))
     .filter((r): r is (typeof records)[number] => Boolean(r));
@@ -135,11 +136,11 @@ export default function HomePage() {
           <Reveal>
             <div className="section-head">
               <div>
-                <span className="kicker">01 / SELECTED AI PRODUCTS</span>
+                <span className="kicker">01 / SELECTED AI WORK</span>
                 <h2 className="section-title" style={{ marginTop: 16 }}>
-                  精选 AI 产品
+                  精选 AI 实践
                   <br />
-                  PRODUCTS<span className="dot">.</span>
+                  AI WORK<span className="dot">.</span>
                 </h2>
               </div>
               <Link href="/lab" className="arrow-link">
@@ -149,21 +150,24 @@ export default function HomePage() {
           </Reveal>
           <Reveal delay={1}>
             <p className="section-note">
-              这些都是我用 AI 亲手做出来、已经在真实场景里用起来的作品：课题组门户里的图谱页面、课堂上用的备课工作流、活动现场投屏的答题页，还有每天在用的个人工具。
+              从自研 Skill 到每天在用的产品与自动化：有的作品运行时本身调用 AI，有的用 AI 辅助开发、运行时不带 AI。按产品设计、Skill 创作、Agent 自动化、科研与教学四类整理。
             </p>
           </Reveal>
           <div className="product-grid">
-            {labCases.map((c, i) => (
-              <Reveal key={c.id} delay={(i % 3) as 0 | 1 | 2}>
-                <Link className="product-card" href={`/lab#${c.id}`}>
+            {labCases.map(({ item, dimension }, i) => (
+              <Reveal key={item.id} delay={(i % 3) as 0 | 1 | 2}>
+                <Link className="product-card" href={`/lab#${item.id}`}>
                   <div className="product-card__top">
-                    <span className="tag">{CATEGORY_LABEL[c.category] ?? "作品"}</span>
-                    <span className="product-card__status">{c.status}</span>
+                    <span className="tag">{dimension.label}</span>
+                    <span className="product-card__status">{item.status}</span>
                   </div>
-                  <h3>{c.title}</h3>
-                  <p>{c.homeLine ?? c.oneLine}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.homeLine ?? item.oneLine}</p>
                   <div className="product-card__foot">
-                    <span className="product-card__tools">{c.tools.join(" · ")}</span>
+                    <span className="product-card__tools">
+                      {item.kind}
+                      {item.tags.length ? ` · ${item.tags.slice(0, 2).join(" / ")}` : ""}
+                    </span>
                     <span className="round-arrow" aria-hidden="true">
                       ↗
                     </span>

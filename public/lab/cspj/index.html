@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSP-J 备课材料 · 12.4</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html" class="active">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1>CSP-J 备课材料 · 12.4</h1>
+<p>信友队第七周 <strong>「迷宫图问题与泛洪算法」</strong> 的 12 道洛谷原题，按由易到难重新编号。前 8 题是基础，T9~T11 是综合，T12 是选讲。</p>
+<h2>泛洪：从一格扩出去</h2>
+<table><thead><tr><th>题号</th><th>题目</th><th>核心算法</th><th>难度</th><th>笔记</th></tr></thead><tbody>
+<tr><td>T1</td><td>填涂颜色</td><td>泛洪（从外面灌）</td><td>橙</td><td><a href="01_T1_填涂颜色.html">打开</a></td></tr>
+<tr><td>T9</td><td>最后的迷宫</td><td>BFS + 八方向视线</td><td>绿</td><td><a href="09_T9_最后的迷宫.html">打开</a></td></tr>
+<tr><td>T10</td><td>城堡 The Castle</td><td>泛洪 + 枚举拆墙</td><td>绿</td><td><a href="10_T10_城堡.html">打开</a></td></tr>
+</tbody></table>
+<h2>图的结构：连通、成环、依赖</h2>
+<table><thead><tr><th>题号</th><th>题目</th><th>核心算法</th><th>难度</th><th>笔记</th></tr></thead><tbody>
+<tr><td>T2</td><td>迷宫统计</td><td>邻接矩阵的行和列</td><td>橙</td><td><a href="02_T2_迷宫统计.html">打开</a></td></tr>
+<tr><td>T3</td><td>连通图</td><td>并查集数块</td><td>橙</td><td><a href="03_T3_连通图.html">打开</a></td></tr>
+<tr><td>T7</td><td>迷宫</td><td>并查集判树</td><td>黄</td><td><a href="07_T7_迷宫.html">打开</a></td></tr>
+<tr><td>T8</td><td>课程依赖</td><td>DFS 后序 / 拓扑</td><td>黄绿</td><td><a href="08_T8_课程依赖.html">打开</a></td></tr>
+</tbody></table>
+<h2>在图上走</h2>
+<table><thead><tr><th>题号</th><th>题目</th><th>核心算法</th><th>难度</th><th>笔记</th></tr></thead><tbody>
+<tr><td>T4</td><td>机器人路径</td><td>沿环走一圈</td><td>橙偏黄</td><td><a href="04_T4_机器人路径.html">打开</a></td></tr>
+<tr><td>T6</td><td>图的 m 着色问题</td><td>回溯</td><td>黄</td><td><a href="06_T6_m着色问题.html">打开</a></td></tr>
+<tr><td>T11</td><td>大胖子走迷宫</td><td>时间相关 BFS</td><td>绿蓝</td><td><a href="11_T11_大胖子走迷宫.html">打开</a></td></tr>
+</tbody></table>
+<h2>数数</h2>
+<table><thead><tr><th>题号</th><th>题目</th><th>核心算法</th><th>难度</th><th>笔记</th></tr></thead><tbody>
+<tr><td>T5</td><td>连连看</td><td>对角线分组计数</td><td>黄</td><td><a href="05_T5_连连看.html">打开</a></td></tr>
+<tr><td>T12</td><td>迷宫探险</td><td>状压 DP + Floyd（选讲）</td><td>蓝</td><td><a href="12_T12_迷宫探险.html">打开</a></td></tr>
+</tbody></table>
+<blockquote><p><strong>上课忘了思路？</strong>每道题开头都有「⚡ 30 秒回顾」方框，扫一眼就能想起来；总纲页最后一节还有 12 题的代码速查表。</p></blockquote>
+<h2>正解代码</h2><p>12 份可直接提交的 C++ 代码在 <code>solutions/</code> 目录，统一 <strong>ACMer 竞赛风格</strong>（<code>bits/stdc++.h</code> / 常量方向数组 / 快读 / 短变量名），笔记里每道题也贴了同一份（关键行有批注）。</p>
+<h2>命题来源</h2><p>信友队「第七周 · 迷宫图问题与泛洪算法」课件的 12 道题：P1162 / P10265 / P14077 / P11001 / P2819 / CF648C / P1457 / P2199 / CF770C / P2307 / P8693 / P10422。题面已抓取并保存到 <code>statements/</code>，原始 HTML 在 <code>raw/</code>。</p>
+<h2>验证说明</h2><p>本机没有 g++，C++ 代码没编译过。用 Python 把 12 份答案逐行直译后跑通全部样例（16 项），每题另写暴力程序对拍，共 <strong>2687 项全部一致</strong>；C++ 另做了括号配平等静态检查（12 份全过）。<strong>上课前建议先编译跑一遍样例。</strong></p>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>05_T5_连连看</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html" class="active">T5 连连看</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#输入">输入</a>
+<a class="lv3" href="#输出">输出</a>
+<a class="lv3" href="#为什么是-6-题面给了这-6-对">为什么是 6（题面给了这 6 对）</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-把-斜线-翻译成编号">第 1 步：把&quot;斜线&quot;翻译成编号</a>
+<a class="lv3" href="#第-2-步-同一条斜线上-数字相同的两两配对">第 2 步：同一条斜线上，数字相同的两两配对</a>
+<a class="lv3" href="#第-3-步-数组怎么开">第 3 步：数组怎么开</a>
+<a class="lv3" href="#第-4-步-答案会不会爆-int">第 4 步：答案会不会爆 int</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t5-连连看-p11001">T5 —— 连连看（P11001）</h1>
+<blockquote><p>题目ID：P11001（蓝桥杯 2024 省 Python B）· 难度 黄 · 时间 2s</p>
+<p>本题考的是：<strong>把"斜线上相等"换成"按对角线分组数数"</strong></p>
+<p>一句话：两个格子满足 <span class="math">$|a-c|=|b-d|&gt;0$</span>，就是<strong>在同一条斜线</strong>上。所以按"主对角线"和"副对角线"分别给格子分组，同一组里相同数字两两配对。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li><span class="math">$|a-c|=|b-d|$</span> 有两种情况：<span class="math">$a-b=c-d$</span>（主对角线）或 <span class="math">$a+b=c+d$</span>（副对角线）。
+</li>
+<li>给每个格子算两个编号：<span class="math">$i-j$</span>（主对角线）、<span class="math">$i+j$</span>（副对角线）。
+</li>
+<li>同一个编号 + 同一个数字的格子，彼此都在同一条斜线上。
+</li>
+<li>新来一个格子时，它能和"已有的 <span class="math">$k$</span> 个同类格子"配成 <span class="math">$k$</span> 对；
+</li>
+</ol>
+<p>   因为 <span class="math">$(A,B)$</span> 和 <span class="math">$(B,A)$</span> 算两对，所以一次加 <span class="math">$2k$</span>。</p>
+<ol>
+<li><span class="math">$O(nm)$</span>，<span class="math">$n,m\le1000$</span>，答案用 <code>long long</code>。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p><span class="math">$n\times m$</span> 的矩阵，每格一个正整数 <span class="math">$A_{i,j}$</span>。 数一数有多少<strong>有序</strong>的格子对 <span class="math">$(a,b)$</span> 和 <span class="math">$(c,d)$</span>，满足：</p>
+<ul>
+<li><span class="math">$A_{a,b}=A_{c,d}$</span>（数字相同）；
+</li>
+<li><span class="math">$|a-c|=|b-d|&gt;0$</span>（在同一条斜线上，且不是同一个格子）。
+</li>
+</ul>
+<p><strong>输入</strong>：第一行 <span class="math">$n,m$</span>；接下来 <span class="math">$n$</span> 行每行 <span class="math">$m$</span> 个数。<span class="math">$1\le n,m\le1000$</span>，<span class="math">$1\le A_{i,j}\le1000$</span>。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>数一数：有多少对格子，<strong>数字相同、在一条斜线上、不是同一格</strong>。 <span class="math">$(A,B)$</span> 和 <span class="math">$(B,A)$</span> 算两对（样例里明写着）。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="输入">输入</h3>
+<pre><code>3 2
+1 2
+2 3
+3 2</code></pre>
+<h3 id="输出">输出</h3>
+<pre><code>6</code></pre>
+<h3 id="为什么是-6-题面给了这-6-对">为什么是 6（题面给了这 6 对）</h3>
+<p>先把格子标出来：</p>
+<pre><code>　　列1 列2
+行1  1   2
+行2  2   3
+行3  3   2</code></pre>
+<p>题面列出的 6 对是：</p>
+<table>
+<thead><tr><th>#</th><th>一对格子</th><th>数字</th><th>为什么在同一条斜线上</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><span class="math">$(1,2)-(2,1)$</span></td><td>2,2</td><td>往左下走一格</td></tr>
+<tr><td>2</td><td><span class="math">$(2,2)-(3,1)$</span></td><td>3,3</td><td>往左下走一格</td></tr>
+<tr><td>3</td><td><span class="math">$(2,1)-(3,2)$</span></td><td>2,2</td><td>往右下走一格</td></tr>
+<tr><td>4</td><td><span class="math">$(2,1)-(1,2)$</span></td><td>2,2</td><td>和 1 反过来</td></tr>
+<tr><td>5</td><td><span class="math">$(3,1)-(2,2)$</span></td><td>3,3</td><td>和 2 反过来</td></tr>
+<tr><td>6</td><td><span class="math">$(3,2)-(2,1)$</span></td><td>2,2</td><td>和 3 反过来</td></tr>
+</tbody></table>
+<p><strong>数一数"无序"的有几对</strong>：数字 2 出现了 3 次 —— <span class="math">$(1,2),(2,1),(3,2)$</span>，其中两两配： <span class="math">$(1,2)$</span> 和 <span class="math">$(2,1)$</span> 在同一条斜线 ✔，<span class="math">$(2,1)$</span> 和 <span class="math">$(3,2)$</span> 在同一条斜线 ✔，<span class="math">$(1,2)$</span> 和 <span class="math">$(3,2)$</span> 同一列 ✘。 所以 2 对无序；数字 3 出现 2 次，<span class="math">$(2,2)$</span> 和 <span class="math">$(3,1)$</span> 在斜线上 ✔，1 对无序。 无序一共 3 对，<strong>有序就是 6 对</strong> ✔</p>
+<blockquote><p>为什么 <span class="math">$(1,2)$</span> 和 <span class="math">$(3,2)$</span> 不算？因为 <span class="math">$|1-3|=2$</span>，而 <span class="math">$|2-2|=0$</span>，不相等。</p></blockquote>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-把-斜线-翻译成编号">第 1 步：把"斜线"翻译成编号</h3>
+<p><span class="math">$|a-c|=|b-d|$</span> 等价于两种情况：</p>
+<ul>
+<li><span class="math">$a-b=c-d$</span>：主对角线方向（↘）；
+</li>
+<li><span class="math">$a+b=c+d$</span>：副对角线方向（↙）。
+</li>
+</ul>
+<p>所以给每个格子算两个"斜线编号"：<span class="math">$i-j$</span> 和 <span class="math">$i+j$</span>。 <strong>同一个编号的格子，就在同一条斜线上。</strong></p>
+<blockquote><p>检验一下：<span class="math">$(1,2)$</span> 和 <span class="math">$(2,1)$</span>，<span class="math">$i+j$</span> 都是 3 ✔；<span class="math">$(2,1)$</span> 和 <span class="math">$(3,2)$</span>，<span class="math">$i-j$</span> 都是 1 ✔。</p></blockquote>
+<h3 id="第-2-步-同一条斜线上-数字相同的两两配对">第 2 步：同一条斜线上，数字相同的两两配对</h3>
+<p>对每条斜线、每个数字，记 <span class="math">$k$</span> = 目前为止这条斜线上这个数字出现过几次。</p>
+<p>新来一个格子时，它可以和前面 <span class="math">$k$</span> 个格子各配成一对，<strong>而且 <span class="math">$(自己, 对方)$</span> 和 <span class="math">$(对方, 自己)$</span> 算两对</strong>， 所以答案直接加 <span class="math">$2k$</span>，然后 <span class="math">$k$</span> 加一。</p>
+<p>这样每个格子只处理一次，不用两层循环。</p>
+<h3 id="第-3-步-数组怎么开">第 3 步：数组怎么开</h3>
+<ul>
+<li><span class="math">$i-j$</span> 的范围是 <span class="math">$-(m-1)\sim(n-1)$</span>，加上 <span class="math">$n$</span> 挪到正数：<span class="math">$i-j+n\in[1,n+m]$</span>；
+</li>
+<li><span class="math">$i+j$</span> 的范围是 <span class="math">$2\sim n+m$</span>；
+</li>
+<li>数字 <span class="math">$A\le1000$</span>。
+</li>
+</ul>
+<p>所以开两个二维计数数组，大小 <span class="math">$(n+m+2)\times1001$</span>。<span class="math">$n,m\le1000$</span> 时约 <span class="math">$2\times10^6$</span> 个 <code>int</code>，两个数组约 16MB，开成全局变量放在静态区就行。</p>
+<h3 id="第-4-步-答案会不会爆-int">第 4 步：答案会不会爆 int</h3>
+<p>最坏情况全是一个数字：<span class="math">$10^6$</span> 个格子，配对数约 <span class="math">$10^{12}$</span>，<strong>必须用 <code>long long</code></strong>。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>每个格子 <span class="math">$O(1)$</span>，总共 <span class="math">$O(nm)=10^6$</span>。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：只数了主对角线，忘了副对角线。</strong> 两种 <span class="math">$i-j$</span>、<span class="math">$i+j$</span> 都要数。 <strong>坑 2：只加 <span class="math">$k$</span> 不加 <span class="math">$2k$</span>。</strong> 题目要的是有序对，样例 6 对已经把这件事说明白了。 <strong>坑 3：用下标从 0 开始时编号会变。</strong> 编号用几都可以，只要同一条斜线编号相同 —— 代码里统一用 <span class="math">$1$</span> 开始。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T5：连连看（P11001）—— 两条对角线分开数
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+typedef long long ll;
+
+const int D = 2005, V = 1005;
+int c1[D][V], c2[D][V];   // c1: 主对角线(i-j)，c2: 副对角线(i+j)
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, m; cin &gt;&gt; n &gt;&gt; m;
+    ll ans = 0;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++) {
+            int a; cin &gt;&gt; a;
+            ans += 2 * c1[i - j + n][a] + 2 * c2[i + j][a];
+            c1[i - j + n][a]++;
+            c2[i + j][a]++;
+        }
+    cout &lt;&lt; ans &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li>两个全局数组 <code>c1</code>（主对角线）、<code>c2</code>（副对角线），第二维是数值。
+</li>
+<li>读入一个数 <code>a</code> 时：<code>ans += 2*c1[..][a] + 2*c2[..][a]</code>，再把两个计数器各加一。
+</li>
+<li><code>ll ans</code> 防溢出。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"<span class="math">$|a-c|=|b-d|$</span> 有几类斜线？"</strong> —— 两类，↘ 和 ↙。
+</li>
+<li><strong>"为什么答案加 <span class="math">$2k$</span>？"</strong> —— 有序对，两两各算一次；让样例里数字 2 的三个格子解释一遍。
+</li>
+<li><strong>"为什么要开 <span class="math">$n+m$</span> 那么大的第一维？"</strong> —— <span class="math">$i-j$</span> 有正有负，加 <span class="math">$n$</span> 挪正。
+</li>
+<li><strong>"答案会不会超 int？"</strong> —— 会，最坏 <span class="math">$10^{12}$</span>。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>斜线 = 编号 <span class="math">$i-j$</span> 或 <span class="math">$i+j$</span>；同编号同数字的格子两两配对，每来一个加 <span class="math">$2k$</span>。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

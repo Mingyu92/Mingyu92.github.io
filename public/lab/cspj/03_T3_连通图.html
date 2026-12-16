@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03_T3_连通图</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html" class="active">T3 连通图</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#样例-1">样例 1</a>
+<a class="lv3" href="#样例-2">样例 2</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-先把-同一块-的点合并">第 1 步：先把&quot;同一块&quot;的点合并</a>
+<a class="lv3" href="#第-2-步-数块数">第 2 步：数块数</a>
+<a class="lv3" href="#第-3-步-答案是-k-1">第 3 步：答案是 $k-1$</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t3-连通图-p14077">T3 —— 连通图（P14077）</h1>
+<blockquote><p>题目ID：P14077（GESP202509 七级）· 难度 橙 · 时间 1000ms / 空间 524288kB</p>
+<p>本课第二个模板：<strong>并查集数连通块</strong></p>
+<p>一句话：把图分成 <span class="math">$k$</span> 块互不相通的部分，最少再连 <span class="math">$k-1$</span> 条边就能全部连通。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>先把所有能互相到达的点合成"一块"（并查集：每条边把两头的集合合并）。
+</li>
+<li>数一数最后剩几块，设成 <span class="math">$k$</span>。
+</li>
+<li>答案就是 <span class="math">$k-1$</span>：一条边最多把两块接起来，<span class="math">$k$</span> 块至少要 <span class="math">$k-1$</span> 条。
+</li>
+<li>自环、重边都不用特判 —— 并查集合并自己、重复合并都是无害的。
+</li>
+<li><span class="math">$n,m\le10^5$</span>，并查集近似 <span class="math">$O(n+m)$</span>。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p>给定 <span class="math">$n$</span> 个点、<span class="math">$m$</span> 条边的无向图。如果从一点经过若干条边能到另一点，就说它们连通。 你需要往图里加若干条边，让任意两点都连通。求<strong>最少</strong>加几条边。</p>
+<p>图中可能有重边和自环。</p>
+<p><strong>输入</strong>：第一行 <span class="math">$n,m$</span>；接下来 <span class="math">$m$</span> 行每行 <span class="math">$u_i,v_i$</span>。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>图被分成了若干块，块内都连通，块之间不连通。 最少加几条边能让整张图连成一块？</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="样例-1">样例 1</h3>
+<pre><code>4 4
+1 2
+2 3
+3 1
+1 4</code></pre>
+<pre><code>0</code></pre>
+<p><strong>为什么是 0</strong>：1-2-3 已经连成一个环，1 又连着 4，所以 <span class="math">$1,2,3,4$</span> 全在一块里，<strong>一块都不用加</strong>。</p>
+<h3 id="样例-2">样例 2</h3>
+<pre><code>6 4
+1 2
+2 3
+3 1
+6 5</code></pre>
+<pre><code>2</code></pre>
+<p><strong>为什么是 2</strong>：</p>
+<ul>
+<li><span class="math">$\{1,2,3\}$</span> 是一块；
+</li>
+<li><span class="math">$\{5,6\}$</span> 是一块；
+</li>
+<li><span class="math">$\{4\}$</span> 自己一块（题目里 4 号点没有任何边，但它还是一个点）。
+</li>
+</ul>
+<p>一共 <strong>3 块</strong>。用 2 条边把它们串起来，比如 <code>4-1</code>、<code>4-5</code>，就全通了。 3 块最少要 2 条：<strong>一条边最多只能连接两块</strong>，所以至少要 <span class="math">$3-1=2$</span> 条。</p>
+<blockquote><p>这里要强调：<strong>点数还是要数的</strong>。4 号点在输入里根本没出现，但它是一个孤立的点，算一块。</p></blockquote>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-先把-同一块-的点合并">第 1 步：先把"同一块"的点合并</h3>
+<p>用并查集。每读一条边 <span class="math">$(u,v)$</span>：</p>
+<pre><code>fa[find(u)] = find(v)</code></pre>
+<p>意思是"<span class="math">$u$</span> 所在的集合"和"<span class="math">$v$</span> 所在的集合"合并成一个。</p>
+<ul>
+<li>重边：第二次合并时两边已经在同一集合，什么也不会变；
+</li>
+<li>自环：<span class="math">$u=v$</span>，合并自己，也无害。
+</li>
+</ul>
+<p>所以这两种情况<strong>完全不用特判</strong>，这是并查集最舒服的地方。</p>
+<h3 id="第-2-步-数块数">第 2 步：数块数</h3>
+<p>合并完之后，扫一遍 <span class="math">$1\sim n$</span>，凡是 <code>find(i) == i</code> 的，就是一个集合的"代表"，数出来就是块数 <span class="math">$k$</span>。</p>
+<blockquote><p>注意：即使某个点一条边都没有，它的 <code>find(i)</code> 还是它自己，也会被数进去 —— 正好。</p></blockquote>
+<h3 id="第-3-步-答案是-k-1">第 3 步：答案是 <span class="math">$k-1$</span></h3>
+<p><strong>下界</strong>：一条新边最多把两块并成一块，块数每次最多减 1，从 <span class="math">$k$</span> 减到 1 至少要 <span class="math">$k-1$</span> 条。 <strong>能达成</strong>：把第 1 块和第 2 块连、第 2 块和第 3 块连……像串珠子一样，<span class="math">$k-1$</span> 条一定够。</p>
+<p>所以答案就是 <span class="math">$k-1$</span>。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>并查集带路径压缩，近似 <span class="math">$O(n+m)$</span>，<span class="math">$10^5$</span> 稳过。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：只数"输入里出现过的点"。</strong> 4 号点没出现在边里，但它是一个孤立的点，也算一块。</p>
+<p><strong>坑 2：以为环会影响答案。</strong> 1-2-3-1 有环没关系，并查集只看"连不连通"。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T3：连通图（P14077）—— 并查集数连通块
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int fa[100005];
+
+int find(int x) { return fa[x] == x ? x : fa[x] = find(fa[x]); }
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, m; cin &gt;&gt; n &gt;&gt; m;
+    for (int i = 1; i &lt;= n; i++) fa[i] = i;
+    for (int i = 0; i &lt; m; i++) {
+        int u, v; cin &gt;&gt; u &gt;&gt; v;
+        fa[find(u)] = find(v);          // 合并，自环和重边自动无害
+    }
+    int cnt = 0;
+    for (int i = 1; i &lt;= n; i++) if (find(i) == i) cnt++;
+    cout &lt;&lt; cnt - 1 &lt;&lt; '\n';            // k 个块，补 k-1 条边
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>find</code> 写的是递归 + 路径压缩，深度很小，不会爆栈。
+</li>
+<li><code>fa[find(u)] = find(v)</code> 一行完成合并。
+</li>
+<li>最后 <code>cnt - 1</code> 直接输出。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"4 号点一条边都没有，它算不算一块？"</strong> —— 算。这是本题最大的坑。
+</li>
+<li><strong>"一条边最多能让块数减少几？"</strong> —— 1。所以至少要 <span class="math">$k-1$</span> 条。
+</li>
+<li><strong>"<span class="math">$k-1$</span> 条为什么一定够？"</strong> —— 一串珠子那样连起来。
+</li>
+<li><strong>"重边和自环要不要特判？"</strong> —— 不用，并查集自动处理。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>并查集合并所有边，数出 <span class="math">$k$</span> 块，答案 <span class="math">$k-1$</span>。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

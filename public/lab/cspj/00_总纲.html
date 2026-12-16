@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>00_总纲</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html" class="active">总纲 · 速查</a>
+<a class="lv2" href="#一-这-12-道题到底在考什么">一、这 12 道题到底在考什么</a>
+<a class="lv2" href="#二-四条学习线-怎么串起来讲">二、四条学习线（怎么串起来讲）</a>
+<a class="lv2" href="#三-上课怎么用这份材料">三、上课怎么用这份材料</a>
+<a class="lv3" href="#本场代码风格-acmer-竞赛风格">本场代码风格：ACMer 竞赛风格</a>
+<a class="lv2" href="#四-全场速查-上课前扫这一页就够">四、⚡ 全场速查（上课前扫这一页就够）</a>
+<a class="lv3" href="#t1-填涂颜色">T1 填涂颜色</a>
+<a class="lv3" href="#t2-迷宫统计">T2 迷宫统计</a>
+<a class="lv3" href="#t3-连通图">T3 连通图</a>
+<a class="lv3" href="#t4-机器人路径">T4 机器人路径</a>
+<a class="lv3" href="#t5-连连看">T5 连连看</a>
+<a class="lv3" href="#t6-m-着色">T6 m 着色</a>
+<a class="lv3" href="#t7-迷宫">T7 迷宫</a>
+<a class="lv3" href="#t8-课程依赖">T8 课程依赖</a>
+<a class="lv3" href="#t9-最后的迷宫">T9 最后的迷宫</a>
+<a class="lv3" href="#t10-城堡">T10 城堡</a>
+<a class="lv3" href="#t11-大胖子">T11 大胖子</a>
+<a class="lv3" href="#t12-迷宫探险-选讲">T12 迷宫探险（选讲）</a>
+<a class="lv2" href="#五-时间分配建议">五、时间分配建议</a>
+<a class="lv3" href="#方案-a-只讲前-8-题-约-2-小时-基础班">方案 A：只讲前 8 题（约 2 小时，基础班）</a>
+<a class="lv3" href="#方案-b-全部-12-题-约-3-5-4-小时-建议分两次">方案 B：全部 12 题（约 3.5~4 小时，建议分两次）</a>
+<a class="lv2" href="#六-十二题正确性验证说明">六、十二题正确性验证说明</a>
+<a class="lv2" href="#七-文件索引">七、文件索引</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="csp-j-备课总纲-12-4">CSP-J 备课总纲 · 12.4</h1>
+<blockquote><p>题单来源：信友队 <strong>第七周 · 迷宫图问题与泛洪算法</strong>（课件 17 项里的前 12 道）</p>
+<p>全部是<strong>洛谷原题</strong>（含 2 道 Codeforces 原题）。</p>
+<p>12 题按<strong>由易到难</strong>重新编号：T1 最浅，T12 是选讲。</p></blockquote>
+<hr>
+<h2 id="一-这-12-道题到底在考什么">一、这 12 道题到底在考什么</h2>
+<table>
+<thead><tr><th>讲义编号</th><th>原题</th><th>题目名</th><th>核心算法</th><th>一句话</th><th>难度</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>P1162</td><td>填涂颜色</td><td>泛洪（从外面灌）</td><td>走不到边界的 0 就是圈里</td><td>橙</td></tr>
+<tr><td>T2</td><td>P10265</td><td>迷宫统计</td><td>邻接矩阵</td><td>行是出度，列是入度</td><td>橙</td></tr>
+<tr><td>T3</td><td>P14077</td><td>连通图</td><td>并查集</td><td><span class="math">$k$</span> 块要补 <span class="math">$k-1$</span> 条边</td><td>橙</td></tr>
+<tr><td>T4</td><td>CF648C</td><td>机器人路径</td><td>沿环走</td><td>环上每格两个邻居，不回头</td><td>橙偏黄</td></tr>
+<tr><td>T5</td><td>P11001</td><td>连连看</td><td>对角线分组计数</td><td><span class="math">$i-j$</span> 或 <span class="math">$i+j$</span> 相同就是一条斜线</td><td>黄</td></tr>
+<tr><td>T6</td><td>P2819</td><td>图的 m 着色</td><td>回溯</td><td>只看已染过的邻居</td><td>黄</td></tr>
+<tr><td>T7</td><td>P2307</td><td>迷宫</td><td>并查集判树</td><td>连通 + 无环</td><td>黄</td></tr>
+<tr><td>T8</td><td>CF770C</td><td>课程依赖</td><td>DFS 后序（拓扑）</td><td>前置全修完才加入答案</td><td>黄绿</td></tr>
+<tr><td>T9</td><td>P2199</td><td>最后的迷宫</td><td>BFS + 八方向视线</td><td>先标"看得见"，再 BFS 过去</td><td>绿</td></tr>
+<tr><td>T10</td><td>P1457</td><td>城堡 The Castle</td><td>泛洪 + 枚举拆墙</td><td>数字拆墙、按优先级挑墙</td><td>绿</td></tr>
+<tr><td>T11</td><td>P8693</td><td>大胖子走迷宫</td><td>时间相关 BFS</td><td>早到不吃亏，走不动就等</td><td>绿蓝</td></tr>
+<tr><td>T12</td><td>P10422</td><td>迷宫探险</td><td>状压 DP + Floyd</td><td>记"谁死了"+（扣血, 时间）</td><td>蓝（<strong>选讲</strong>）</td></tr>
+</tbody></table>
+<blockquote><p>难度一列是粗估（按洛谷标签 + 题目本身的思考量），只用来排序，不是官方数值。</p></blockquote>
+<blockquote><p>课程列表里的原始顺序是：P1162 → P10265 → P14077 → P11001 → P2819 → CF648C → P1457 → P2199 → CF770C → P2307 → P8693 → P10422。 本讲义把 <strong>CF648C 提前、P1457/P2199 后移</strong>，按"泛洪 → 图的结构 → 图上走 → 难的"重排， 讲课时按本讲义的编号走即可。</p></blockquote>
+<hr>
+<h2 id="二-四条学习线-怎么串起来讲">二、四条学习线（怎么串起来讲）</h2>
+<pre><code>① 泛洪：从一格扩出去，把所有能到的都标上
+   T1 填涂颜色      （从外面灌，剩下的就是圈里）
+   T9 最后的迷宫    （从奖杯射八条线，标"看得见"）
+   T10 城堡         （泛洪分房间 + 枚举拆墙）
+        ↑ T10 是这一组的总复习：泛洪 + 遍历 + 细节
+
+② 图的结构：连通、成环、依赖 —— 不一定需要走
+   T2 迷宫统计      （只看矩阵的行和列）
+   T3 连通图        （并查集数块）
+   T7 迷宫          （并查集判树：连通 + 无环）
+   T8 课程依赖      （DFS 找环 + 拓扑序）
+
+③ 在图上走：路怎么走
+   T4 机器人路径    （沿环走一圈）
+   T6 m 着色        （回溯枚举）
+   T11 大胖子       （BFS + 时间）
+
+④ 数数
+   T5 连连看        （两条对角线分组）
+   T12 迷宫探险     （状压，选讲）</code></pre>
+<p><strong>一句话概括这套课</strong>：</p>
+<blockquote><p><strong>迷宫题只有三件事：怎么"扩"（泛洪/BFS）、怎么"合"（并查集）、怎么"记状态"（时间 / 集合）。</strong></p></blockquote>
+<hr>
+<h2 id="三-上课怎么用这份材料">三、上课怎么用这份材料</h2>
+<p>每道题都按同一个骨架写：</p>
+<ul>
+<li><strong>① 题目描述 + 简易版题意</strong> —— 先念题，再用一句话说清要干什么
+</li>
+<li><strong>② 样例 + 一步一步为什么</strong> —— 投屏带着学生把样例走一遍（这一版写得比以往细）
+</li>
+<li><strong>③ 解题思路（分步）</strong> —— 每一步都写清"为什么可以这么想"
+</li>
+<li><strong>④ 正解代码</strong> —— ACMer 风格，关键行有 <code>//</code> 批注；代码同时存在 <code>solutions/*.cpp</code>
+</li>
+<li><strong>⑤ 课堂提问设计</strong> —— 讲完可以问的问题、学生最容易卡住的地方
+</li>
+</ul>
+<p><strong>忘了思路的时候看哪里？</strong> 每个文件开头有「⚡ 30 秒回顾」方框，扫一眼就能想起来。</p>
+<h3 id="本场代码风格-acmer-竞赛风格">本场代码风格：ACMer 竞赛风格</h3>
+<ul>
+<li><code>#include &lt;bits/stdc++.h&gt;</code> 一把梭；
+</li>
+<li><code>typedef long long ll;</code>、<code>const int dx[] = ...</code> 这种常量数组；
+</li>
+<li>需要快读的（T2 的 <span class="math">$10^6$</span> 个数）写 <code>getchar()</code> 快读；
+</li>
+<li>变量名短（<code>n, m, cnt, ans, tot, best</code>），只在<strong>关键行</strong>标一行注释；
+</li>
+<li>大数组开全局（静态区），不进栈。
+</li>
+</ul>
+<hr>
+<h2 id="四-全场速查-上课前扫这一页就够">四、⚡ 全场速查（上课前扫这一页就够）</h2>
+<h3 id="t1-填涂颜色">T1 填涂颜色</h3>
+<pre><code>dfs(0, 0);                                  // 外面包一圈虚拟 0，从角落灌
+// 输出：3 → 0，0 → 2，1 → 1</code></pre>
+<h3 id="t2-迷宫统计">T2 迷宫统计</h3>
+<pre><code>if (i == m) out += x;
+if (j == m) in  += x;
+out += 1 - self; in += 1 - self;            // 自己也算</code></pre>
+<h3 id="t3-连通图">T3 连通图</h3>
+<pre><code>fa[find(u)] = find(v);
+cout &lt;&lt; (块数) - 1;</code></pre>
+<h3 id="t4-机器人路径">T4 机器人路径</h3>
+<pre><code>顺着环走：四个方向里找"不是 '.' 且不是上一格"的格子
+走到 S 就停</code></pre>
+<h3 id="t5-连连看">T5 连连看</h3>
+<pre><code>ans += 2*c1[i-j+n][a] + 2*c2[i+j][a];       // 主/副对角线各一份
+c1[...]++; c2[...]++;</code></pre>
+<h3 id="t6-m-着色">T6 m 着色</h3>
+<pre><code>for (c = 1..m) if (没有已染邻居同色) { col[u]=c; dfs(u+1); }</code></pre>
+<h3 id="t7-迷宫">T7 迷宫</h3>
+<pre><code>if (find(u) == find(v)) ok = false;         // 有环
+else fa[find(u)] = find(v);
+// 最后所有出现过的点必须同一个代表</code></pre>
+<h3 id="t8-课程依赖">T8 课程依赖</h3>
+<pre><code>dfs(u): 对每个前置先 dfs；全部完成后 ans.push_back(u)
+碰到"正在搜索"的点 → -1</code></pre>
+<h3 id="t9-最后的迷宫">T9 最后的迷宫</h3>
+<pre><code>从奖杯往 8 个方向打射线，标 see[][]
+从哈利 BFS，第一次踩到 see[][] 就是答案</code></pre>
+<h3 id="t10-城堡">T10 城堡</h3>
+<pre><code>bit[] = {1,2,4,8};  dir[] = {西,北,东,南};
+泛洪记 id 和 sz；枚举北墙、东墙，sz 相加，按"西→南→北优先"取最大</code></pre>
+<h3 id="t11-大胖子">T11 大胖子</h3>
+<pre><code>siz(t) = t&lt;k?5:(t&lt;2k?3:1);
+走不动就等到能走的时刻，Dijkstra 求最早到达</code></pre>
+<h3 id="t12-迷宫探险-选讲">T12 迷宫探险（选讲）</h3>
+<pre><code>Floyd 求两两最短路；
+dp[mask][v] 存 (扣血, 时间) 的帕累托；
+杀 u 扣血 = Σ 还活着的邻居攻击力；最后加 d[v][N-1]</code></pre>
+<hr>
+<h2 id="五-时间分配建议">五、时间分配建议</h2>
+<h3 id="方案-a-只讲前-8-题-约-2-小时-基础班">方案 A：只讲前 8 题（约 2 小时，基础班）</h3>
+<table>
+<thead><tr><th>时间</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>0~15 min</td><td><strong>T1</strong> 泛洪入门：从外面灌，为什么剩下的就是圈里</td></tr>
+<tr><td>15~30 min</td><td><strong>T2</strong> 读矩阵：行是出度、列是入度</td></tr>
+<tr><td>30~55 min</td><td><strong>T3</strong> 并查集：合并、数块、<span class="math">$k-1$</span></td></tr>
+<tr><td>55~75 min</td><td><strong>T4</strong> 沿环走：不回头</td></tr>
+<tr><td>75~100 min</td><td><strong>T5</strong> 对角线编号 + 有序对计数</td></tr>
+<tr><td>100~120 min</td><td><strong>T6</strong> 回溯染色：只看已染邻居</td></tr>
+</tbody></table>
+<h3 id="方案-b-全部-12-题-约-3-5-4-小时-建议分两次">方案 B：全部 12 题（约 3.5~4 小时，建议分两次）</h3>
+<table>
+<thead><tr><th>第 1 次</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>0~20</td><td>T1 泛洪</td></tr>
+<tr><td>20~40</td><td>T2 矩阵</td></tr>
+<tr><td>40~65</td><td>T3 并查集</td></tr>
+<tr><td>65~85</td><td>T4 沿环走</td></tr>
+<tr><td>85~110</td><td>T5 对角线计数</td></tr>
+<tr><td>110~140</td><td>T6 回溯</td></tr>
+</tbody></table>
+<table>
+<thead><tr><th>第 2 次</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>0~30</td><td>T7 判树（连通 + 无环）</td></tr>
+<tr><td>30~60</td><td>T8 拓扑（DFS 后序）</td></tr>
+<tr><td>60~90</td><td>T9 BFS + 视线</td></tr>
+<tr><td>90~125</td><td>T10 城堡（<strong>本场最完整的综合题</strong>）</td></tr>
+<tr><td>125~155</td><td>T11 大胖子（时间状态）</td></tr>
+<tr><td>155~180</td><td>T12 选讲（状态压缩）</td></tr>
+</tbody></table>
+<blockquote><p><strong>建议</strong>：T10 和 T11 是这套里最值得花时间的。 T10 教"把多个小模板拼起来"，T11 教"状态里要带时间"。 T12 是给学有余力的同学准备的，课上讲思路就够了。</p></blockquote>
+<hr>
+<h2 id="六-十二题正确性验证说明">六、十二题正确性验证说明</h2>
+<p>本机没有装 g++，所以 C++ 代码<strong>没有编译运行过</strong>。做了三件事兜底：</p>
+<ol>
+<li><strong>把 12 份答案逐行直译成 Python</strong>，跑通题目给的全部样例（共 16 项，全对）；
+</li>
+<li><strong>每题另写"笨办法"暴力对拍</strong>：
+<ul><li>T1：每个 0 单独 BFS 看能否摸到边界；</li><li>T2：独立按行列数；</li><li>T3：BFS 数连通块；</li><li>T4：把输出命令真的走一遍，检查每格恰好一次、最后回到 <span class="math">$S$</span>；</li><li>T5：<span class="math">$O(n^2m^2)$</span> 枚举所有格子对；</li><li>T6：枚举所有 <span class="math">$m^n$</span> 种染色；</li><li>T7：BFS 标房间 + 按"面积、列、行、N 优先"排序挑墙；</li><li>T8：Kahn 判环 + 逐条检查前置顺序；</li><li>T9：BFS + 逐格直线检查视线；</li><li>T10：并查集判树 vs BFS 数连通 + 边数；</li><li>T11：把 <span class="math">$(r,c,t)$</span> 全放进 BFS 的笨办法；</li><li>T12：在真实图上搜 <span class="math">$(状态,位置,剩余血)$</span>。</li><li><strong>共 2687 项对拍，全部一致</strong>；</li></ul>
+</li>
+<li>C++ 做了括号配平、<code>main</code>、<code>return 0</code>、头文件、格式串参数个数的静态检查（12 份全过）。
+</li>
+</ol>
+<p>脚本在 <code>verify_all.py</code>（跑一遍约 1 分钟）、<code>check_cpp.py</code>。 <strong>上课前建议你在自己电脑上编译跑一遍样例再上</strong>，稳妥一点。</p>
+<blockquote><p>两个值得单独提的结论（都已对拍确认）： ① <strong>T11 的"第 10 秒才变瘦"</strong>：走一步要用"出发时刻"的体型判断能不能进目标格，    否则样例会算成 15 而不是 16； ② <strong>T9 的视线是八方向</strong>，只按四方向会 WA。</p></blockquote>
+<hr>
+<h2 id="七-文件索引">七、文件索引</h2>
+<table>
+<thead><tr><th>文件</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td><code>00_总纲.md</code></td><td>就是你正在看的这份</td></tr>
+<tr><td><code>01_T1_填涂颜色.md</code></td><td>泛洪：从外面灌</td></tr>
+<tr><td><code>02_T2_迷宫统计.md</code></td><td>邻接矩阵的行和列</td></tr>
+<tr><td><code>03_T3_连通图.md</code></td><td>并查集数块</td></tr>
+<tr><td><code>04_T4_机器人路径.md</code></td><td>沿环走一圈</td></tr>
+<tr><td><code>05_T5_连连看.md</code></td><td>两条对角线分组计数</td></tr>
+<tr><td><code>06_T6_m着色问题.md</code></td><td>回溯染色</td></tr>
+<tr><td><code>07_T7_迷宫.md</code></td><td>并查集判树</td></tr>
+<tr><td><code>08_T8_课程依赖.md</code></td><td>DFS 后序、判环</td></tr>
+<tr><td><code>09_T9_最后的迷宫.md</code></td><td>BFS + 八方向视线</td></tr>
+<tr><td><code>10_T10_城堡.md</code></td><td>泛洪 + 枚举拆墙</td></tr>
+<tr><td><code>11_T11_大胖子走迷宫.md</code></td><td>时间相关 BFS</td></tr>
+<tr><td><code>12_T12_迷宫探险.md</code></td><td>状压 DP（选讲）</td></tr>
+<tr><td><code>solutions/T1.cpp</code> ~ <code>T12.cpp</code></td><td>12 份可直接提交的 C++ 代码</td></tr>
+<tr><td><code>statements/T1.txt</code> ~ <code>T12.txt</code></td><td>12 份题面（含样例，方便复制进 VJ / 讲义）</td></tr>
+<tr><td><code>raw/</code></td><td>抓下来的原始题面 HTML</td></tr>
+<tr><td><code>html/</code></td><td>双击 <code>index.html</code> 就能看的网页版</td></tr>
+<tr><td><code>verify_all.py</code></td><td>12 题的 Python 直译 + 暴力对拍（2687 项）</td></tr>
+<tr><td><code>check_cpp.py</code></td><td>C++ 静态检查（没有 g++ 时的兜底）</td></tr>
+<tr><td><code>fetch_problems.py</code> / <code>parse_problems.py</code></td><td>抓题面、导出纯文本</td></tr>
+<tr><td><code>md2html.py</code></td><td>MD 转 HTML 工具</td></tr>
+<tr><td><code>Snipaste_2026-12-04_14-33-04.png</code></td><td>课程题单截图（原始顺序）</td></tr>
+</tbody></table>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07_T7_迷宫</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html" class="active">T7 迷宫</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#输入">输入</a>
+<a class="lv3" href="#输出">输出</a>
+<a class="lv3" href="#逐组看">逐组看</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-把要求翻译成-树">第 1 步：把要求翻译成&quot;树&quot;</a>
+<a class="lv3" href="#第-2-步-用并查集判-无环">第 2 步：用并查集判&quot;无环&quot;</a>
+<a class="lv3" href="#第-3-步-判-连通">第 3 步：判&quot;连通&quot;</a>
+<a class="lv3" href="#第-4-步-多组输入的读法">第 4 步：多组输入的读法</a>
+<a class="lv3" href="#第-5-步-空数据">第 5 步：空数据</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t7-迷宫-p2307">T7 —— 迷宫（P2307）</h1>
+<blockquote><p>题目ID：P2307 · 难度 黄 · 时间 1000ms / 空间 128000kB</p>
+<p>本题考的是：<strong>"任意两点有且仅有一条路" = 树</strong>，以及多组数据的输入处理</p>
+<p>一句话：小希的要求就是"图是一棵树"：<strong>任意两个房间连通</strong>（没有孤岛）+ <strong>任意两个房间之间没有第二条路</strong>（没有环）。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>"任意两个房间有且仅有一条路径" <span class="math">$\iff$</span> 这张图是<strong>一棵树</strong>。
+</li>
+<li>树的两个条件：<strong>连通</strong>、<strong>无环</strong>。
+</li>
+<li>无环：用并查集，加一条边时如果两端<strong>已经连通</strong>，就形成环 → 不合法。
+</li>
+<li>连通：所有出现过的房间最后必须是<strong>同一个集合</strong>。
+</li>
+<li>输入是多组：每组以 <code>0 0</code> 结束，整个文件以 <code>-1 -1</code> 结束。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p>小希设计了一个迷宫，所有通道都是双向的。她希望： <strong>任意两个房间之间有且仅有一条路径可以相通</strong>（走了回头路不算）。</p>
+<p>给出若干组设计图，每组是一串"房间对"，表示一条通道，以 <code>0 0</code> 结束；整个输入以 <code>-1 -1</code> 结束。 对每组输出 <code>1</code>（符合）或 <code>0</code>（不符合）。</p>
+<p>房间编号 <span class="math">$1\sim10^5$</span>。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>每组数据给一堆无向边，判断这张图是不是<strong>树</strong>（连通、无环）。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="输入">输入</h3>
+<pre><code>6 8  5 3  5 2  6 4
+5 6  0 0
+
+8 1  7 3  6 2  8 9  7 5
+7 4  7 8  7 6  0 0
+
+3 8  6 8  6 4
+5 3  5 6  5 2  0 0
+
+-1 -1</code></pre>
+<h3 id="输出">输出</h3>
+<pre><code>1
+1
+0</code></pre>
+<h3 id="逐组看">逐组看</h3>
+<p><strong>第 1 组</strong>：<code>6-8, 5-3, 5-2, 6-4, 5-6</code>，涉及 8、6、5、3、2、4 六个房间。 把它们连起来：</p>
+<pre><code>4 — 6 — 8
+    │
+    5 — 2
+    │
+    3</code></pre>
+<p>6 个点、5 条边、连通、没有环 → <strong>树</strong> → 输出 1。</p>
+<p><strong>第 2 组</strong>：<code>8-1, 7-3, 6-2, 8-9, 7-5, 7-4, 7-8, 7-6</code>，9 个房间、8 条边， 全部连在一起、没有环 → <strong>树</strong> → 输出 1。</p>
+<p><strong>第 3 组</strong>：<code>3-8, 6-8, 6-4, 5-3, 5-6, 5-2</code>，涉及 8、6、4、5、3、2 六间房。</p>
+<pre><code>    4
+    │
+3 — 8 — 6 — 5 — 2
+        │   │
+        └───┘        ← 6 和 5 之间除了 6-8-3-5 还有一条直连边 6-5</code></pre>
+<p>从 5 到 8 可以走 <code>5-3-8</code>，也可以走 <code>5-6-8</code> —— <strong>有两条路</strong>，形成环 → 输出 0。</p>
+<blockquote><p><strong>数一数</strong>：6 个房间 6 条边。树的边数必须是"点数 <span class="math">$-1$</span>"，所以一眼就能看出有环。</p></blockquote>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-把要求翻译成-树">第 1 步：把要求翻译成"树"</h3>
+<ul>
+<li>"任意两个房间能相通" = <strong>连通</strong>；
+</li>
+<li>"只有一条路径" = <strong>加了任何一条边都会形成环</strong> = <strong>无环</strong>。
+</li>
+</ul>
+<p>连通 + 无环 = 树。所以只需要判断这张图是不是树。</p>
+<h3 id="第-2-步-用并查集判-无环">第 2 步：用并查集判"无环"</h3>
+<p>每读一条边 <span class="math">$(u,v)$</span>：</p>
+<ul>
+<li>如果 <code>find(u) != find(v)</code>：说明两边还没连通，合并，没问题；
+</li>
+<li>如果 <code>find(u) == find(v)</code>：说明已经连通了，再加这条边就<strong>绕出一个环</strong> → 这组数据不合法，打上标记。
+</li>
+</ul>
+<h3 id="第-3-步-判-连通">第 3 步：判"连通"</h3>
+<p>所有边读完后，把出现过的房间都拿出来，看它们的代表是不是同一个。 不是同一个 → 说明有孤岛 → 不合法。</p>
+<blockquote><p><strong>为什么要单独判连通？</strong> 比如两组互不相连的树，也没有环，但不是一棵树。</p></blockquote>
+<h3 id="第-4-步-多组输入的读法">第 4 步：多组输入的读法</h3>
+<pre><code>读一对 (u,v)
+如果 (u,v) == (-1,-1)：整个输入结束
+否则：开始一组新数据，一直读到 (u,v) == (0,0) 为止</code></pre>
+<p>每组的房间号可能很大（到 <span class="math">$10^5$</span>），但每组之前要把用过的房间"清空"： 开一个 <code>used</code> 数组，把这一组出现过的房间记在 <code>ulist</code> 里，读完这一组再逐个清零，<strong>不要 memset 整个数组</strong>（慢）。</p>
+<h3 id="第-5-步-空数据">第 5 步：空数据</h3>
+<p>如果一组数据一个房间都没有（直接就是 <code>0 0</code>），按"空树"处理，输出 1。（本题正常数据不会出现，但写上更稳。）</p>
+<h3 id="复杂度">复杂度</h3>
+<p>每组数据的边数不多，并查集近似 <span class="math">$O(1)$</span> 一条边。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：只判了环，没判连通。</strong> 两组互不相连的树会被误判成 1。 <strong>坑 2：每组没清空 <code>used</code>。</strong> 上一组的数据会污染下一组。 <strong>坑 3：自环。</strong> <code>u==v</code> 时 <code>find(u)==find(v)</code>，自动判成有环 → 输出 0，正确。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T7：迷宫（P2307）—— 并查集判"树"：无环 + 连通
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int fa[100005], used[100005], ulist[100005];
+
+int find(int x) { return fa[x] == x ? x : fa[x] = find(fa[x]); }
+
+signed main() {
+    int u, v;
+    while (scanf("%d%d", &amp;u, &amp;v) == 2) {
+        if (u == -1 &amp;&amp; v == -1) break;
+        int cnt = 0; bool ok = true;
+        while (!(u == 0 &amp;&amp; v == 0)) {
+            if (!used[u]) { used[u] = 1; fa[u] = u; ulist[cnt++] = u; }
+            if (!used[v]) { used[v] = 1; fa[v] = v; ulist[cnt++] = v; }
+            int ru = find(u), rv = find(v);
+            if (ru == rv) ok = false;          // 已经连通还加边 → 有环
+            else fa[ru] = rv;
+            if (scanf("%d%d", &amp;u, &amp;v) != 2) { u = v = 0; }
+        }
+        if (ok &amp;&amp; cnt &gt; 0) {                   // 还要整体连通
+            int r = find(ulist[0]);
+            for (int i = 1; i &lt; cnt; i++)
+                if (find(ulist[i]) != r) { ok = false; break; }
+        }
+        printf("%d\n", ok ? 1 : 0);
+        for (int i = 0; i &lt; cnt; i++) used[ulist[i]] = 0;
+    }
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li>外层 <code>while (scanf("%d%d",&amp;u,&amp;v)==2)</code> 读每个整数对，读到 <code>-1 -1</code> 退出。
+</li>
+<li>内层 <code>while (!(u==0 &amp;&amp; v==0))</code> 处理一组数据。
+</li>
+<li>第一次见到的房间：初始化 <code>fa[x]=x</code>，并记进 <code>ulist</code>。
+</li>
+<li>合并失败就 <code>ok=false</code>（有环）。
+</li>
+<li>全部读完后检查所有 <code>ulist</code> 的代表是否一致。
+</li>
+<li>最后把 <code>used</code> 清零，准备下一组。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"题目那句话翻译成图论是什么？"</strong> —— 树。
+</li>
+<li><strong>"树需要满足几个条件？"</strong> —— 连通 + 无环。
+</li>
+<li><strong>"并查集怎么发现环？"</strong> —— 加边时两端已经连通。
+</li>
+<li><strong>"第 3 组数据为什么输出 0？"</strong> —— 6 和 5 之间有两条路，有环。
+</li>
+<li><strong>"如果只判环会怎样？"</strong> —— 两组不相连的树会被误判。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>无环用并查集判，连通看代表是否一致 —— 两个都满足才是小希要的迷宫。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09_T9_最后的迷宫</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html" class="active">T9 最后的迷宫</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#输入">输入</a>
+<a class="lv3" href="#输出">输出</a>
+<a class="lv3" href="#第一组-奖杯-3-2-哈利-2-4-答案是-1">第一组：奖杯 $(3,2)$，哈利 $(2,4)$，答案是 </a>
+<a class="lv3" href="#第二组-奖杯-3-3-哈利-1-1-poor-harry">第二组：奖杯 $(3,3)$，哈利 $(1,1)$，`Poo</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-把-看得见-变成-一张表">第 1 步：把&quot;看得见&quot;变成&quot;一张表&quot;</a>
+<a class="lv3" href="#第-2-步-为什么是-走到能看见的地方-不是-走到奖杯">第 2 步：为什么是&quot;走到能看见的地方&quot;，不是&quot;走到奖杯&quot;</a>
+<a class="lv3" href="#第-3-步-bfs-找最少步数">第 3 步：BFS 找最少步数</a>
+<a class="lv3" href="#第-4-步-找不到怎么办">第 4 步：找不到怎么办</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t9-最后的迷宫-p2199">T9 —— 最后的迷宫（P2199）</h1>
+<blockquote><p>题目ID：P2199 · 难度 绿 · 时间 1000ms / 空间 131072kB</p>
+<p>本题考的是：<strong>BFS 求最短步数 + "看得见"要单独标出来</strong></p>
+<p>一句话：哈利可以走到任何一个<strong>能看见奖杯</strong>的格子，然后伸手拿到它。所以先标出"从奖杯能看见的格子"，再从哈利出发 BFS，<strong>第一次踩到这些格子就是答案</strong>。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>"看见"= 在<strong>同一行 / 同一列 / 同一条斜线</strong>上，且中间没有墙。
+</li>
+<li>从奖杯出发，往<strong>八个方向</strong>一直走，能走到的格子都标成"看得见"（撞墙就停）。
+</li>
+<li>从哈利出发做 BFS，每次只走上下左右四格。
+</li>
+<li>BFS 第一次走到"看得见"的格子，步数就是答案。
+</li>
+<li>奖杯被墙完全围住 → 标不出任何格子 → 输出 <code>Poor Harry</code>。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p><span class="math">$N\times M$</span> 的迷宫，<code>O</code> 是空地，<code>X</code> 是墙。哈利能沿<strong>八个方向</strong>（上下左右 + 四条斜线）沿直线看到底，但墙会挡住视线。 哈利每走一格花 <span class="math">$1$</span> 秒（只能上下左右走）。</p>
+<p>给若干组"奖杯坐标 + 哈利坐标"，求哈利最快几秒能看见奖杯（看见就能用飞来咒拿到）。 如果奖杯被墙围死，输出 <code>Poor Harry</code>。</p>
+<p>输入以 <code>0 0 0 0</code> 结束。<span class="math">$N\times M\le16384$</span>，询问不超过 512 组。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>哈利站在某个空地，要走到某个"能看见奖杯"的空地，一步一秒，求最少秒数。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="输入">输入</h3>
+<pre><code>3 4
+OXXO
+XXOO
+XOOO
+3 2 2 4
+3 3 1 1
+0 0 0 0</code></pre>
+<h3 id="输出">输出</h3>
+<pre><code>1
+Poor Harry</code></pre>
+<h3 id="第一组-奖杯-3-2-哈利-2-4-答案是-1">第一组：奖杯 <span class="math">$(3,2)$</span>，哈利 <span class="math">$(2,4)$</span>，答案是 1</h3>
+<p>先把迷宫画出来（× 是墙）：</p>
+<pre><code>　　列1 列2 列3 列4
+行1  O   ×   ×   O
+行2  ×   ×   O   O
+行3  ×   O   O   O</code></pre>
+<p><strong>从奖杯 <span class="math">$(3,2)$</span> 往八个方向看：</strong></p>
+<table>
+<thead><tr><th>方向</th><th>经过的格子</th><th>视线到哪停</th></tr></thead>
+<tbody>
+<tr><td>上</td><td><span class="math">$(2,2)$</span> 是 ×</td><td>一格都看不到</td></tr>
+<tr><td>下</td><td>出界</td><td>——</td></tr>
+<tr><td>左</td><td><span class="math">$(3,1)$</span> 是 ×</td><td>一格都看不到</td></tr>
+<tr><td>右</td><td><span class="math">$(3,3)$</span>、<span class="math">$(3,4)$</span></td><td>都看得见</td></tr>
+<tr><td>右上</td><td><span class="math">$(2,3)$</span>、<span class="math">$(1,4)$</span></td><td>都看得见</td></tr>
+<tr><td>左上</td><td><span class="math">$(2,1)$</span> 是 ×</td><td>——</td></tr>
+<tr><td>右下 / 左下</td><td>出界</td><td>——</td></tr>
+</tbody></table>
+<p>所以"看得见"的格子是：<span class="math">$(3,3),(3,4),(2,3),(1,4)$</span>。</p>
+<p><strong>哈利在 <span class="math">$(2,4)$</span></strong>：它本身不在"看得见"的格子里（<span class="math">$|2-3|=1$</span>、<span class="math">$|4-2|=2$</span>，不在八个方向上）。 往上一格到 <span class="math">$(1,4)$</span> —— 这个格子<strong>看得见</strong> ✔ 走了 1 步 → 答案 <strong>1</strong>。</p>
+<h3 id="第二组-奖杯-3-3-哈利-1-1-poor-harry">第二组：奖杯 <span class="math">$(3,3)$</span>，哈利 <span class="math">$(1,1)$</span>，<code>Poor Harry</code></h3>
+<p>哈利在 <span class="math">$(1,1)$</span>，四周是 <span class="math">$(1,2)=×$</span>、<span class="math">$(2,1)=×$</span>、<span class="math">$(2,2)=×$</span> —— <strong>四面都是墙，一步都走不了</strong>， 而 <span class="math">$(1,1)$</span> 本身看不见 <span class="math">$(3,3)$</span>（斜线被 <span class="math">$(2,2)$</span> 的墙挡住）→ 永远拿不到 → <code>Poor Harry</code>。</p>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-把-看得见-变成-一张表">第 1 步：把"看得见"变成"一张表"</h3>
+<p>对每组数据，奖杯位置不同，"看得见"的格子也不同，所以要<strong>每组重新算一次</strong>。</p>
+<p>从奖杯出发，沿八个方向各走一条射线：</p>
+<pre><code>从 (tx,ty) 出发，方向 (dx,dy)
+下一步 (tx+dx, ty+dy)，只要还在图内且是 O，就标"看得见"，继续走
+碰到墙或出界就停</code></pre>
+<p>这样每个格子最多被八条射线扫到，总共 <span class="math">$O(NM)$</span>。</p>
+<h3 id="第-2-步-为什么是-走到能看见的地方-不是-走到奖杯">第 2 步：为什么是"走到能看见的地方"，不是"走到奖杯"</h3>
+<p>题目说哈利<strong>看到</strong>奖杯就能用飞来咒拿到，不用真的走到奖杯旁边。 所以 BFS 的终点不是奖杯格子，而是"能看见奖杯的格子"。</p>
+<h3 id="第-3-步-bfs-找最少步数">第 3 步：BFS 找最少步数</h3>
+<p>从哈利的位置出发，每次走上下左右一格，只走 <code>O</code>。 BFS 一层一层扩，<strong>第一次踩到"看得见"的格子，那个步数就是最少的</strong>。</p>
+<blockquote><p>为什么？BFS 按步数从小到大扩展，第一次遇到目标一定是最短的。</p></blockquote>
+<h3 id="第-4-步-找不到怎么办">第 4 步：找不到怎么办</h3>
+<p>BFS 扩展完都没有踩到"看得见"的格子 → 输出 <code>Poor Harry</code>。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>每组 <span class="math">$O(NM)$</span>，最多 512 组，<span class="math">$16384\times512\approx8\times10^6$</span>，可以过。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：只往四个方向看。</strong> 题目是<strong>八个方向</strong>，斜线也能看见。 <strong>坑 2：把奖杯自己标成"看得见"。</strong> 射线是从奖杯的<strong>下一个格子</strong>开始的，不包括奖杯本身。 <strong>坑 3：每组数据忘记清空 visited。</strong> 每组都要重新开数组。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T9：最后的迷宫（P2199）—— 先标出奖杯的视线，再从哈利 BFS
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int dx8[] = {-1, -1, -1, 0, 0, 1, 1, 1}, dy8[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+const int dx4[] = {-1, 1, 0, 0}, dy4[] = {0, 0, -1, 1};
+int N, M;
+vector&lt;string&gt; g;
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    cin &gt;&gt; N &gt;&gt; M;
+    g.resize(N);
+    for (auto &amp;s : g) cin &gt;&gt; s;
+
+    int tx, ty, hx, hy;
+    while (cin &gt;&gt; tx &gt;&gt; ty &gt;&gt; hx &gt;&gt; hy) {
+        if (tx == 0 &amp;&amp; ty == 0 &amp;&amp; hx == 0 &amp;&amp; hy == 0) break;
+        --tx; --ty; --hx; --hy;
+
+        vector&lt;vector&lt;char&gt;&gt; see(N, vector&lt;char&gt;(M, 0));   // 从这里能看见奖杯
+        for (int k = 0; k &lt; 8; k++) {                      // 从奖杯往八个方向射
+            int x = tx + dx8[k], y = ty + dy8[k];
+            while (x &gt;= 0 &amp;&amp; x &lt; N &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; M &amp;&amp; g[x][y] == 'O') {
+                see[x][y] = 1;
+                x += dx8[k]; y += dy8[k];
+            }
+        }
+
+        vector&lt;vector&lt;int&gt;&gt; d(N, vector&lt;int&gt;(M, -1));
+        queue&lt;pair&lt;int, int&gt;&gt; q;
+        d[hx][hy] = 0; q.push({hx, hy});
+        int ans = -1;
+        while (!q.empty()) {
+            auto [x, y] = q.front(); q.pop();
+            if (see[x][y]) { ans = d[x][y]; break; }       // 第一次看到 = 最快
+            for (int k = 0; k &lt; 4; k++) {
+                int nx = x + dx4[k], ny = y + dy4[k];
+                if (nx &lt; 0 || nx &gt;= N || ny &lt; 0 || ny &gt;= M) continue;
+                if (g[nx][ny] != 'O' || d[nx][ny] != -1) continue;
+                d[nx][ny] = d[x][y] + 1;
+                q.push({nx, ny});
+            }
+        }
+        if (ans &lt; 0) cout &lt;&lt; "Poor Harry\n";
+        else         cout &lt;&lt; ans &lt;&lt; '\n';
+    }
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>dx8/dy8</code>：八个方向，专门给"看"用；<code>dx4/dy4</code>：四个方向，给"走"用。
+</li>
+<li><code>see[x][y]</code>：这格能不能看见奖杯。
+</li>
+<li>BFS 用 <code>queue&lt;pair&lt;int,int&gt;&gt;</code>，<code>d[x][y]</code> 记步数，初始 <span class="math">$-1$</span>。
+</li>
+<li>出队时先判断 <code>see[x][y]</code>，是就停下（<code>break</code>）。
+</li>
+<li>找不到 <code>ans</code> 还是 $-1 → 输出 <code>Poor Harry</code>。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"看见奖杯要走过去吗？"</strong> —— 不用，看见就行。
+</li>
+<li><strong>"往几个方向看？"</strong> —— 八个。
+</li>
+<li><strong>"为什么要把'看得见'的格子先标出来？"</strong> —— 这样 BFS 时 <span class="math">$O(1)$</span> 就能判断终点。
+</li>
+<li><strong>"<code>Poor Harry</code> 什么时候出现？"</strong> —— 奖杯被围死，或哈利被困住。
+</li>
+<li><strong>"BFS 为什么第一次到就是最短？"</strong> —— 按步数一层层扩。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>从奖杯射八条线标出"看得见"的格子，再从哈利 BFS 过去；到不了就是 Poor Harry。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LabGrid from "@/components/LabGrid";
+import LabShowcase from "@/components/LabShowcase";
 import { lab } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "AI LAB",
-  description: "用 Claude Code、Codex 做出来的真实网站、应用、Skill、Agent、科研与教学工具：问题、判断、结果。",
+  description: "按产品设计与开发、Skill 创作、Agent 与自动化、AI × 专业场景（科研与教学）四个维度整理的 AI 实践：真实作品、10 个自研 Skill，区分 AI 功能型与 AI 辅助开发。",
 };
 
 export default function LabPage() {
@@ -18,11 +18,12 @@ export default function LabPage() {
             AI LAB<span>✳</span>
           </h1>
           <p className="lab-hero__intro">{lab.intro}</p>
+          <p className="lab-hero__note">{lab.heroNote}</p>
         </div>
       </section>
 
       <div className="wrap">
-        <LabGrid cases={lab.cases} categories={lab.categories} />
+        <LabShowcase dimensions={lab.dimensions} />
       </div>
 
       <section className="wrap" style={{ paddingBlock: 64 }}>
@@ -39,7 +40,7 @@ export default function LabPage() {
           <div>
             <span className="kicker">THE POINT</span>
             <p style={{ marginTop: 10, fontSize: 14, opacity: 0.7, maxWidth: "48em", lineHeight: 1.8 }}>
-              这些案例的共同点不是「用了什么模型」，而是：先定义问题与验收标准，再决定让 AI 做哪一段，最后检查它有没有真的解决问题。
+              这些作品的共同点不是「用了什么模型」，而是：先定义问题与验收标准，再决定让 AI 做哪一段，最后检查它有没有真的解决问题。
               模型会犯错，所以关键位置要留人工复核、对拍或证据回指。
             </p>
           </div>

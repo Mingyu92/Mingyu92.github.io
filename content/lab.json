@@ -1,272 +1,461 @@
 {
-  "intro": "这里不是工具清单。每一件都从一个真实麻烦开始，写清楚 AI 做了什么、我做了什么判断、最后有没有真的在用。",
-  "categories": [
-    {
-      "id": "all",
-      "label": "全部"
-    },
-    {
-      "id": "research",
-      "label": "科研"
-    },
-    {
-      "id": "teaching",
-      "label": "教学"
-    },
+  "intro": "这里按四个维度整理我做过的 AI 实践：产品设计与开发、Skill 创作、Agent 与自动化、AI × 专业场景。每个作品都标明了它是运行时调用 AI 的功能型应用，还是用 AI 辅助开发、运行时不带 AI 的工具。",
+  "heroNote": "四个维度 · 10 个自研 / 自编 Skill · 区分 AI 功能型与 AI 辅助开发 · 截图可点击放大",
+  "dimensions": [
     {
       "id": "product",
-      "label": "产品"
-    },
-    {
-      "id": "efficiency",
-      "label": "效率"
-    }
-  ],
-  "cases": [
-    {
-      "id": "kg-viz",
       "no": "01",
-      "category": "research",
-      "title": "知识图谱可视化探索页",
-      "year": "2026",
-      "oneLine": "把「问一句话、出一张子图」接进课题组门户，不改动原有登录与权限。",
-      "problem": "图谱数据只能通过接口查，研究同学看不到结构，也没法顺着关系探索。",
-      "aiRole": "用 Claude Code 读完现有门户的路由与守卫，生成独立页面与接口适配层；把子图查询、节点详情、筛选联动一次性写完。",
-      "myRole": "定探索路径：先按材料筛、再按性能看、最后回到原文证据；拒绝为了展示效果牺牲加载速度。",
-      "result": "在不改动登录与权限的前提下接入现有 KG API；可浏览材料—性能—证据子图。",
-      "tools": [
-        "Claude Code",
-        "Next.js",
-        "KG API"
-      ],
-      "tags": [
-        "可视化",
-        "零侵入接入"
-      ],
-      "status": "已上线到团队门户",
-      "homeLine": "把「问一句话、出一张子图」接进课题组门户，不改动原有登录与权限。"
+      "en": "PRODUCT & BUILD",
+      "label": "产品设计与开发",
+      "navLabel": "6 件作品",
+      "summary": "从个人网站到每天在用的工具：先定义问题与交互，再把想法做出来。其中有的产品本身带 AI 能力，有的用 AI 辅助开发、运行时不带 AI。",
+      "items": [
+        {
+          "id": "this-site",
+          "title": "SHIYUAN 个人作品集网站",
+          "kind": "AI 功能型",
+          "kindKey": "ai",
+          "oneLine": "把项目取舍、证据和边界做成 7 个页面，并接上基于站内知识库的 AI 数字分身与 JD 匹配；解决静态简历讲不清项目、面试官没法追问的问题。",
+          "homeLine": "把项目取舍、证据和边界做成 7 个页面，并接上带引用的 AI 数字分身与 JD 匹配。",
+          "tags": [
+            "Next.js",
+            "站内检索",
+            "SSE 流式",
+            "AI 数字分身"
+          ],
+          "status": "已上线 · GitHub Pages",
+          "links": [
+            {
+              "label": "体验数字分身",
+              "href": "/ask"
+            },
+            {
+              "label": "源码 GitHub",
+              "href": "https://github.com/Mingyu92/Mingyu92.github.io",
+              "external": true
+            }
+          ],
+          "image": {
+            "src": "/images/lab/site-lab.png",
+            "alt": "SHIYUAN 个人网站 AI LAB 页面截图",
+            "caption": "真实页面截图 · AI LAB 分维度作品展示"
+          }
+        },
+        {
+          "id": "compliance",
+          "title": "金融营销文案合规审核流水线",
+          "kind": "AI 功能型",
+          "kindKey": "ai",
+          "oneLine": "把公开法规拆成 7 类可判定审核事项，自建 126 条主评测集和 29 条改述集，对比规则与大模型四条链路；解决规则换种说法就失效、人工口径不一致的问题。",
+          "tags": [
+            "规则 + 大模型",
+            "评测集",
+            "Prompt A/B",
+            "离线评测"
+          ],
+          "status": "离线评测完成 · 个人项目",
+          "links": [
+            {
+              "label": "读完整案例",
+              "href": "/works/compliance"
+            }
+          ]
+        },
+        {
+          "id": "personality",
+          "title": "性格计分表网页版",
+          "kind": "AI 辅助开发",
+          "kindKey": "assisted",
+          "oneLine": "把纸质四型自评表做成零依赖单文件网页：40 行实时计分、手机选项卡、JSON 导出和两页 A4 打印；解决手算分、易漏行、手机表格溢出的问题。",
+          "homeLine": "把纸质四型自评表做成手机可填的单文件网页，实时计分、导出 JSON、打印两页 A4。",
+          "tags": [
+            "单文件",
+            "响应式",
+            "本地存储",
+            "打印样式"
+          ],
+          "status": "已公开 · GitHub Pages",
+          "links": [
+            {
+              "label": "在线体验",
+              "href": "https://mingyu92.github.io/personality-score/",
+              "external": true
+            },
+            {
+              "label": "源码 GitHub",
+              "href": "https://github.com/Mingyu92/personality-score",
+              "external": true
+            }
+          ],
+          "image": {
+            "src": "/images/lab/personality.png",
+            "alt": "性格计分表网页版真实界面截图",
+            "caption": "真实页面截图 · 四型自评实时计分"
+          }
+        },
+        {
+          "id": "schedule",
+          "title": "桌面日程",
+          "kind": "AI 辅助开发",
+          "kindKey": "assisted",
+          "oneLine": "本地运行的排期与时间统计工具：五类任务、时间轴拖动、待办托盘、灵感记录和 30 天自动备份；数据不出本机，手机版是离线 PWA。",
+          "tags": [
+            "本地优先",
+            "时间轴",
+            "PWA",
+            "无 LLM"
+          ],
+          "status": "日常使用 · 手机版公开",
+          "links": [
+            {
+              "label": "手机版体验",
+              "href": "https://mingyu92.github.io/desk-schedule/",
+              "external": true
+            },
+            {
+              "label": "源码 GitHub",
+              "href": "https://github.com/Mingyu92/desk-schedule",
+              "external": true
+            }
+          ],
+          "image": {
+            "src": "/images/lab/desk-schedule.png",
+            "alt": "桌面日程真实界面截图",
+            "caption": "真实页面截图 · 空状态"
+          }
+        },
+        {
+          "id": "workbench",
+          "title": "团队计划与个人工作台",
+          "kind": "AI 辅助开发",
+          "kindKey": "assisted",
+          "oneLine": "把团队结构、时间轴、每日跟踪和当月计划放进一个手机可看的静态站；计划从飞书表同步，勾选状态用 Supabase 跨设备保存，个人工作台收拢专利、求职与生意三条线。",
+          "tags": [
+            "静态站",
+            "飞书同步",
+            "Supabase",
+            "响应式"
+          ],
+          "status": "在线维护",
+          "links": [
+            {
+              "label": "团队计划",
+              "href": "https://mingyu92.github.io/team-plan/",
+              "external": true
+            },
+            {
+              "label": "个人工作台",
+              "href": "https://mingyu92.github.io/team-plan/home.html",
+              "external": true
+            },
+            {
+              "label": "源码 GitHub",
+              "href": "https://github.com/Mingyu92/team-plan",
+              "external": true
+            }
+          ]
+        },
+        {
+          "id": "quiz",
+          "title": "「一站到底」团队答题页",
+          "kind": "AI 辅助开发",
+          "kindKey": "assisted",
+          "oneLine": "离线单文件答题网页：28 道题、三档难度、按经验自动分组、每队独立抽题、答完解锁和颁奖大屏；解决线下活动投屏、分组与计分的问题。",
+          "tags": [
+            "单文件",
+            "离线投屏",
+            "状态机",
+            "活动使用"
+          ],
+          "status": "已用于线下活动",
+          "image": {
+            "src": "/images/lab/quiz.jpg",
+            "alt": "「一站到底」团队答题网页真实界面截图",
+            "caption": "真实界面截图 · 活动名称已做模糊处理"
+          }
+        }
+      ]
     },
     {
-      "id": "patent-pipeline",
+      "id": "skill",
       "no": "02",
-      "category": "research",
-      "title": "专利证据包流水线",
-      "year": "2026",
-      "oneLine": "从知识图谱里挖专利点、做本地查新预筛、导出可溯源的实施例证据。",
-      "problem": "专利稿里的每个数值都要有出处；人工翻论文找证据，慢且容易漏。",
-      "aiRole": "把「挖点—预筛—证据包—技术特征表—附图—数值核验」拆成 6 个可复用 Skill，每个都规定输入输出与失败条件。",
-      "myRole": "划红线：本地预筛不等于查新；只给事实与证据，法言法语交给专利撰写流程；公开材料里不披露未申请的技术细节。",
-      "result": "支撑两轮专利稿的实施例证据与数值核对，证据可回溯到论文与图谱条目。",
-      "tools": [
-        "Claude Code",
-        "知识图谱",
-        "Skill 工作流"
-      ],
-      "tags": [
-        "知识图谱",
-        "证据链"
-      ],
-      "status": "内部使用"
+      "en": "SKILL CRAFT",
+      "label": "Skill 创作",
+      "navLabel": "10 个自研 Skill",
+      "summary": "把重复的判断和流程封装成可复用的 Skill。下面只列我自研 / 自编的 10 个，不是本机安装总数；它们是零件，组成的工作流在下一栏。",
+      "stat": {
+        "value": "10",
+        "label": "自研 / 自编 Skill"
+      },
+      "note": "按自研 Skill 目录计：patent-kg-skill 内含 6 个子技能，按 1 个 Skill 计。本机另装有飞书官方与第三方 Skill，用来组装工作流，不计入自研成果。",
+      "items": [
+        {
+          "id": "skill-job",
+          "title": "AI 求职 Skill 套件",
+          "kind": "自研 Skill · 5 个",
+          "kindKey": "skill",
+          "oneLine": "把改简历、按 JD 定制、面试准备和投递记录拆成可路由的 5 个 Skill；先建唯一事实库，再让所有出稿从事实里取。",
+          "homeLine": "把改简历、按 JD 定制、面试准备和投递记录拆成 5 个可路由的 Skill，先建唯一事实库再出稿。",
+          "skills": [
+            {
+              "name": "ai-pm-jobhunt",
+              "desc": "求职总控，判断阶段并路由"
+            },
+            {
+              "name": "ai-pm-resume",
+              "desc": "事实库建档、证据审计、简历出稿"
+            },
+            {
+              "name": "job-apply-ops",
+              "desc": "投递执行层总控"
+            },
+            {
+              "name": "ai-pm-course-playbook",
+              "desc": "课程教材口径与面试押题"
+            },
+            {
+              "name": "ai-product-manager-career",
+              "desc": "AI PM 求职诊断与准备"
+            }
+          ],
+          "tags": [
+            "Claude Code",
+            "事实库",
+            "审计门禁",
+            "求职"
+          ],
+          "status": "持续使用",
+          "links": [
+            {
+              "label": "看运行系统",
+              "href": "#job-system"
+            }
+          ]
+        },
+        {
+          "id": "skill-patent",
+          "title": "专利与知识图谱 Skill 组",
+          "kind": "自研 Skill · 2 个",
+          "kindKey": "skill",
+          "oneLine": "把从图谱挖专利点、本地查新预筛、导出实施例证据、清点技术特征、生成附图和数值核验拆成可复用的证据链；解决人工翻论文慢、数值无出处的问题。",
+          "skills": [
+            {
+              "name": "patent-kg-skill",
+              "desc": "1 个 Skill 含 6 个子技能：挖点、预筛、证据包、特征表、附图、数值核验"
+            },
+            {
+              "name": "kg-research-driver",
+              "desc": "KG / 专利推进官：读状态后给态势、选项与推荐"
+            }
+          ],
+          "tags": [
+            "知识图谱",
+            "证据链",
+            "本地预筛 ≠ 查新",
+            "内部使用"
+          ],
+          "status": "内部使用 · 不展示专利内容"
+        },
+        {
+          "id": "skill-report",
+          "title": "汇报出稿 Skill 组",
+          "kind": "自研 Skill · 2 个",
+          "kindKey": "skill",
+          "oneLine": "先按听众和场景选汇报骨架，再把内容做成可点击、一步步讲的网页讲解稿；解决不同场合口径不一、静态汇报一屏糊上去跟不上推导的问题。",
+          "skills": [
+            {
+              "name": "report-router",
+              "desc": "汇报总控：判断听众、长度与形态，路由到 HTML / PPTX 或分步稿"
+            },
+            {
+              "name": "manim-slides",
+              "desc": "把汇报做成白底、点一下走一步的讲解稿"
+            }
+          ],
+          "tags": [
+            "汇报",
+            "分步讲解",
+            "HTML / PPTX",
+            "可回退"
+          ],
+          "status": "已用于组会与汇报",
+          "links": [
+            {
+              "label": "看实际汇报",
+              "href": "#slides-engine"
+            }
+          ]
+        },
+        {
+          "id": "skill-huimian",
+          "title": "会面知识库整理 Skill",
+          "kind": "自研 Skill · 1 个",
+          "kindKey": "skill",
+          "oneLine": "读取带标黄的复盘转写稿，按标签分发到飞书知识库、FAQ 和操作手册，再把口语稿改写成卡片；解决长转写难归档、难查找的问题。",
+          "skills": [
+            {
+              "name": "huimian-fupan",
+              "desc": "标黄标签识别、分发、卡片改写与文档同步"
+            }
+          ],
+          "tags": [
+            "长文档结构化",
+            "标签分发",
+            "飞书同步",
+            "内部使用"
+          ],
+          "status": "长期使用 · 不展示业务内容",
+          "links": [
+            {
+              "label": "看运行工作流",
+              "href": "#huimian"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "slides-engine",
+      "id": "agent",
       "no": "03",
-      "category": "research",
-      "title": "可点击的汇报讲解引擎",
-      "year": "2026",
-      "oneLine": "把静态汇报改成「点一下、走一步」的讲解稿，公式和图跟着讲解出现。",
-      "problem": "专利与科研汇报信息密度高，一屏糊上去，听众跟不上推导过程。",
-      "aiRole": "用 manim 式的分步渲染思路做网页引擎；Claude Code 负责把已有 HTML 汇报迁移成分步脚本。",
-      "myRole": "重写叙事线：每一步只增加一个信息，标题写「目的 + 效果」；控制现场节奏而不是堆动画。",
-      "result": "三场汇报迁到同一引擎（专利答辩、科研成果、论文获取），支持回退与逐步推进。",
-      "tools": [
-        "Claude Code",
-        "manim",
-        "HTML/SVG"
-      ],
-      "tags": [
-        "讲解稿",
-        "分步渲染"
-      ],
-      "status": "已用于真实汇报"
+      "en": "AGENT & AUTOMATION",
+      "label": "Agent 与自动化",
+      "navLabel": "3 条工作流",
+      "summary": "把 Skill、脚本和人工批准串成完整工作流：重复的交给自动，关键判断留给人。",
+      "items": [
+        {
+          "id": "job-system",
+          "title": "AI 自动求职系统",
+          "kind": "AI 功能型 · Agent 工作流",
+          "kindKey": "ai",
+          "oneLine": "用事实库、证据审计和 5 个自研求职 Skill 串起岗位筛选、简历出稿与投递记录：每条经历带出处，写不出依据的数字会被拦下；解决简历数字对不上、容易被追问穿的问题。",
+          "tags": [
+            "事实库",
+            "审计门禁",
+            "岗位筛选",
+            "人工批准"
+          ],
+          "status": "持续使用 · 个人工具",
+          "links": [
+            {
+              "label": "看 5 个自研 Skill",
+              "href": "#skill-job"
+            }
+          ]
+        },
+        {
+          "id": "huimian",
+          "title": "会面知识库整理与归档",
+          "kind": "AI 功能型 · 工作流",
+          "kindKey": "ai",
+          "oneLine": "把复盘录音转写稿按标黄标签分发进飞书知识库、常见问题库和操作手册，并把口语稿改写成可查卡片；解决内容散、整理成本高的问题。",
+          "tags": [
+            "Claude Code",
+            "飞书文档",
+            "标签分发",
+            "内部使用"
+          ],
+          "status": "长期使用 · 不展示内容",
+          "links": [
+            {
+              "label": "看自研 Skill",
+              "href": "#skill-huimian"
+            }
+          ]
+        },
+        {
+          "id": "feishu",
+          "title": "飞书多维表格自动化工作流",
+          "kind": "AI 辅助搭建 · 运行时无 LLM",
+          "kindKey": "assisted",
+          "oneLine": "用 lark-cli 与 API 批量建表、字段、公式、看板和提醒卡片，把记账、健康打卡、复盘、会面统计等记录接成闭环；解决手动汇总易错、坚持不下来的问题。",
+          "homeLine": "用 lark-cli 与 API 批量建表、写公式、搭看板、做提醒卡片，把日常记录接成闭环。",
+          "tags": [
+            "飞书 API",
+            "Base 公式",
+            "提醒卡片",
+            "看板"
+          ],
+          "status": "多套 Base 在用 · 数据不公开"
+        }
+      ]
     },
     {
-      "id": "cspj",
+      "id": "scenario",
       "no": "04",
-      "category": "teaching",
-      "title": "算法竞赛备课工作流",
-      "year": "2026",
-      "oneLine": "按日期建目录，抓题面、重排编号、写逐步讲解与参考解，再用 Python 对拍。",
-      "problem": "带普及组算法课，每节课要 10+ 道题；手写题解和验证样例非常耗时，本机还没有 g++。",
-      "aiRole": "抓取并整理题面，生成「样例逐步推演」版讲解稿与 C++ 参考解；用 Python 重写一份对拍程序验证边界。",
-      "myRole": "选题与难度排序，检查每道题的讲解是否从样例走到一般解；所有代码必须自己跑过对拍才进课件。",
-      "result": "一次产出 12 题一套的迷宫/泛洪专题课件，含题面、逐步讲解、参考解与对拍脚本。",
-      "tools": [
-        "Claude Code",
-        "Python",
-        "洛谷"
-      ],
-      "tags": [
-        "教学",
-        "对拍验证"
-      ],
-      "status": "课堂实际使用",
-      "homeLine": "按日期建目录、抓题面、写逐步讲解与参考解，再用 Python 对拍验证；已产出 12 题一套的专题课件。"
-    },
-    {
-      "id": "quiz",
-      "no": "05",
-      "category": "product",
-      "title": "「一站到底」团队答题页",
-      "year": "2026",
-      "oneLine": "投屏用的多队答题应用：答完本档才解锁下一档，终极挑战 + 颁奖大屏。",
-      "problem": "团队活动需要现场投屏答题，现成工具不支持分档解锁、按队计分和主持人口径。",
-      "aiRole": "把规则写成状态机：按队 × 分类 × 难度独立解锁，抽题池去重，计时归零不自动判分；生成题库解析脚本。",
-      "myRole": "定游戏规则与现场流程：4 个分类、28 道题、30/60 秒计时、答错扣半分、终极挑战只给一次自动弹出。",
-      "result": "三个页面（答题 / 排行榜 / 题库中心）成套交付，含主视觉与题目配图，活动现场直接投屏使用。",
-      "tools": [
-        "Claude Code",
-        "原生 HTML/JS"
-      ],
-      "tags": [
-        "投屏",
-        "状态机"
-      ],
-      "status": "活动实际使用",
-      "homeLine": "投屏用的多队答题应用：答完本档才解锁下一档，终极挑战 + 颁奖大屏，活动现场直接使用。"
-    },
-    {
-      "id": "workbench",
-      "no": "06",
-      "category": "efficiency",
-      "title": "每天在用的个人工作台",
-      "year": "2026",
-      "oneLine": "把专利、求职、生意三条线收进一页，外加一个「不想开始」启动器。",
-      "problem": "事情散在十几个链接和文档里；真正卡住的不是时间，是「不想开始」。",
-      "aiRole": "生成单页应用：三栏信息架构、每日习惯打勾、计时器、if-then 提示、云端同步与离线缓存。",
-      "myRole": "设计行为机制：把第一步缩到 2 分钟、允许「约一个钟点」作为正当出口、不写励志话；日界线定在早上 6 点。",
-      "result": "每天实际使用；手机与电脑共用一套记录，打卡与团队计划页共享登录态。",
-      "tools": [
-        "Claude Code",
-        "Supabase",
-        "GitHub Pages"
-      ],
-      "tags": [
-        "行为设计",
-        "云同步"
-      ],
-      "status": "每天在用",
-      "homeLine": "把每天要做的事收进一页：计划、习惯打卡、计时器和云端同步，手机电脑共用一套记录。"
-    },
-    {
-      "id": "job-system",
-      "no": "07",
-      "category": "efficiency",
-      "title": "AI 求职事实库与出稿流水线",
-      "year": "2026",
-      "oneLine": "先建唯一事实库，再让简历、面试稿、招呼语都只能从事实里取。",
-      "problem": "简历改到第三版就开始出现对不上的数字；面试被追问两层就露馅。",
-      "aiRole": "搭事实库结构（每条经历带 ID 与 source）、写证据审计门禁、生成 PDF / DOCX 与岗位定制稿。",
-      "myRole": "定铁律：写不出 source 的数字标记待补，不许编；简历不写没有实例的能力；每次改口径先改事实库。",
-      "result": "简历、项目稿、面试材料同源；数字改动一处，全链路同步。这个网站也接同一套事实。",
-      "tools": [
-        "Claude Code",
-        "Python",
-        "LaTeX"
-      ],
-      "tags": [
-        "事实库",
-        "门禁"
-      ],
-      "status": "持续使用",
-      "homeLine": "用一套带出处的事实库统一管理简历、项目稿和面试材料，改一处全链路同步。"
-    },
-    {
-      "id": "feishu",
-      "no": "08",
-      "category": "efficiency",
-      "title": "飞书多维表格自动化",
-      "year": "2026",
-      "oneLine": "用 API 建表、写公式、搭看板、发定时提醒卡片，把日常记录接成闭环。",
-      "problem": "记账、复盘、会面统计散在多张表里，手动汇总容易错，也坚持不下来。",
-      "aiRole": "通过 lark-cli 与 API 批量建字段、公式、看板和表单；生成「提醒卡片」公式，把当天要记的事拼成一张卡。",
-      "myRole": "设计数据口径与节奏：哪些字段自动算、哪些必须手填；提醒只在 18:00 与 00:30 两个时间点，避免打扰。",
-      "result": "多套 Base 在真实使用：记账、月度/周复盘看板、会面统计、每日提醒卡片。",
-      "tools": [
-        "Claude Code",
-        "飞书 API",
-        "Base 公式"
-      ],
-      "tags": [
-        "自动化",
-        "数据口径"
-      ],
-      "status": "日常运行"
-    },
-    {
-      "id": "personality",
-      "no": "09",
-      "category": "product",
-      "title": "性格计分表网页版",
-      "year": "2026",
-      "oneLine": "把纸质四型计分表做成手机可填的单文件网页，桌面表格、手机选项卡。",
-      "problem": "团队培训用纸质表，统计慢；手机上表格会横向溢出。",
-      "aiRole": "生成零依赖单文件页面与响应式布局：≤720px 自动切成每行四张选项卡。",
-      "myRole": "定视觉与交互：去掉 AI 感的渐变，改成纸色底与四型各自的颜色；保证一屏能做完一行。",
-      "result": "已发布到 GitHub Pages，手机与电脑都能直接填写与计分。",
-      "tools": [
-        "Claude Code",
-        "HTML/CSS/JS"
-      ],
-      "tags": [
-        "响应式",
-        "零依赖"
-      ],
-      "status": "已上线",
-      "homeLine": "把纸质四型计分表做成手机可填的单文件网页，桌面是表格，手机自动切成选项卡。"
-    },
-    {
-      "id": "schedule",
-      "no": "10",
-      "category": "efficiency",
-      "title": "桌面日程小工具",
-      "year": "2026",
-      "oneLine": "本地运行的排期工具：五个大类，桌面拖动调整，数据不出本机。",
-      "problem": "日程软件要么太重，要么不能按自己的分类方式排。",
-      "aiRole": "生成可拖拽的本地应用与数据结构；处理拖动跨列、端口固定、数据落盘。",
-      "myRole": "定分类与信息密度：一屏看完一周；拖动只在电脑上开启，手机保持只读清晰。",
-      "result": "本地工具，固定端口直接打开；原始压缩包保留作回退。",
-      "tools": [
-        "Claude Code",
-        "本地 Web"
-      ],
-      "tags": [
-        "本地优先",
-        "拖拽"
-      ],
-      "status": "自用"
-    },
-    {
-      "id": "this-site",
-      "no": "11",
-      "category": "product",
-      "title": "你正在看的这个网站",
-      "year": "2026",
-      "oneLine": "内容与代码分离、AI 问答接真实知识库、没有后台也能持续更新。",
-      "problem": "简历是静态 PDF，项目里的取舍和数据讲不出来；普通作品集也没有「可追问」的能力。",
-      "aiRole": "用 Claude Code 完成设计系统、页面、动效、知识库检索与流式问答接口；所有内容落在 JSON / Markdown 里。",
-      "myRole": "定视觉方向与叙事：每个项目先写「需求—决策—证据—边界」；AI 回答必须有出处，答不上来就说不知道。",
-      "result": "你正在体验的站点：7 个页面 + 数字分身 + JD 匹配；换素材只需改 content/。",
-      "tools": [
-        "Claude Code",
-        "Next.js",
-        "LLM API"
-      ],
-      "tags": [
-        "AI Native",
-        "可持续更新"
-      ],
-      "status": "运行中"
+      "en": "AI × RESEARCH & TEACHING",
+      "label": "AI × 专业场景（科研与教学）",
+      "navLabel": "3 件作品",
+      "summary": "把 AI 放进真实的科研数据流和课堂准备里：有的运行时调用大模型，有的用 AI 辅助生产，但结果都要能被验证。",
+      "items": [
+        {
+          "id": "kg-viz",
+          "title": "TMMD-KG 材料知识图谱与可信检索",
+          "kind": "AI 功能型 · 科研工具",
+          "kindKey": "ai",
+          "oneLine": "把 2,725 篇卡效应 / 热导率论文里的实验数值抽成带条件、论文和原文证据句的可追溯事实库，再做质量门禁、可信子图和证据段检索；解决数据散在正文、无法跨论文比较和核验的问题。",
+          "tags": [
+            "LLM 抽取",
+            "质量门禁",
+            "可信子图",
+            "证据检索",
+            "含 /kg 可视化（内测）"
+          ],
+          "status": "持续迭代 · 核心项目",
+          "links": [
+            {
+              "label": "读核心项目",
+              "href": "/works/knowledge-graph"
+            }
+          ]
+        },
+        {
+          "id": "slides-engine",
+          "title": "可点击汇报讲解引擎",
+          "kind": "AI 辅助开发 · 科研汇报",
+          "kindKey": "assisted",
+          "oneLine": "把静态汇报改成点一下走一步、可回退的网页讲解稿，公式、图表和 3D 晶体随讲解逐步出现；解决科研和专利汇报信息密度高、听众跟不上推导的问题。",
+          "homeLine": "把静态汇报改成点一下走一步、可回退的讲解稿，公式、图表和 3D 晶体随讲解逐步出现。",
+          "tags": [
+            "manim-web",
+            "3D 晶体",
+            "分步渲染",
+            "三场汇报"
+          ],
+          "status": "已用于 3 场汇报",
+          "image": {
+            "src": "/images/lab/manim-crystal-gnn.png",
+            "alt": "晶体到图与 GNN 消息传递的分步讲解页截图",
+            "caption": "分步讲解页真实渲染截图 · 示意数据"
+          }
+        },
+        {
+          "id": "cspj",
+          "title": "CSP-J 备课工作流",
+          "kind": "AI 辅助开发 · 教学内容",
+          "kindKey": "assisted",
+          "oneLine": "抓取 12 道迷宫 / 图题，按四条学习线重排，生成每题逐步讲解、C++ 参考解和投屏 HTML，再用 Python 对拍验证；解决题单顺序不适合讲、手写题解和验证耗时的问题。",
+          "homeLine": "抓题面、按四条学习线重排 12 道题，生成逐步讲解、C++ 参考解和投屏 HTML，再用 Python 对拍验证。",
+          "tags": [
+            "Claude Code",
+            "Python 对拍",
+            "12 题课件",
+            "已用于课堂"
+          ],
+          "status": "已用于 12.4 课程",
+          "image": {
+            "src": "/images/lab/cspj.png",
+            "alt": "CSP-J 12.4 备课课件网页截图",
+            "caption": "真实页面截图 · 12.4 课件首页"
+          },
+          "links": [
+            {
+              "label": "打开 12 题课件",
+              "href": "/lab/cspj/index.html",
+              "external": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }

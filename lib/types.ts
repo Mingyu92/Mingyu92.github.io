@@ -62,3 +62,60 @@ export type MatchResult = {
   gaps: { point: string; suggestion: string }[];
   questions: string[];
 };
+
+export type LabLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+export type LabImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type LabSkill = {
+  name: string;
+  desc: string;
+};
+
+export type LabItem = {
+  id: string;
+  title: string;
+  kind: string;
+  kindKey: "ai" | "assisted" | "skill";
+  oneLine: string;
+  homeLine?: string;
+  tags: string[];
+  status: string;
+  links?: LabLink[];
+  image?: LabImage;
+  skills?: LabSkill[];
+};
+
+export type LabDimension = {
+  id: string;
+  no: string;
+  en: string;
+  label: string;
+  navLabel?: string;
+  summary: string;
+  stat?: { value: string; label: string };
+  note?: string;
+  items: LabItem[];
+};
+
+export type LabData = {
+  intro: string;
+  heroNote: string;
+  dimensions: LabDimension[];
+};
+
+export type LabCase = LabItem & {
+  no: string;
+  category: string;
+  categoryLabel: string;
+  homeLine: string;
+  year: string;
+};

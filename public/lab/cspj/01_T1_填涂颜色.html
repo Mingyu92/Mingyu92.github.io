@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01_T1_填涂颜色</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html" class="active">T1 填涂颜色</a>
+<a class="lv2" href="#30-秒回顾-讲课时忘了就看这段">⚡ 30 秒回顾（讲课时忘了就看这段）</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例-一步一步走">② 样例（一步一步走）</a>
+<a class="lv3" href="#输入">输入</a>
+<a class="lv3" href="#输出">输出</a>
+<a class="lv3" href="#为什么是这样-按-灌水-的顺序看">为什么是这样（按&quot;灌水&quot;的顺序看）</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-把-在圈里-翻译成一句能写代码的话">第 1 步：把&quot;在圈里&quot;翻译成一句能写代码的话</a>
+<a class="lv3" href="#第-2-步-反过来想">第 2 步：反过来想</a>
+<a class="lv3" href="#第-3-步-怎么-从边界出发-最省事">第 3 步：怎么&quot;从边界出发&quot;最省事</a>
+<a class="lv3" href="#第-4-步-灌水怎么写">第 4 步：灌水怎么写</a>
+<a class="lv3" href="#第-5-步-输出">第 5 步：输出</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#两个容易踩的坑">⚠️ 两个容易踩的坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t1-填涂颜色-p1162">T1 —— 填涂颜色（P1162）</h1>
+<blockquote><p>题目ID：P1162 · 洛谷 · 难度 橙 · 时间 1000ms / 空间 128000kB</p>
+<p>本课第一个模板：<strong>泛洪（flood fill）——从外面往里灌水</strong></p>
+<p>一句话：<strong>圈外的 0 都能走到边界，圈里的 0 走不到。</strong>所以不去判断"谁在圈里"，而是<strong>从边界开始走一遍</strong>，走不到的就是圈里。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾-讲课时忘了就看这段">⚡ 30 秒回顾（讲课时忘了就看这段）</h2>
+<blockquote><ol>
+<li>"在闭合圈内"的意思是：只走上下左右、只踩 0，<strong>永远走不到方阵的边</strong>。
+</li>
+<li>反过来想：从<strong>边界上的 0</strong> 出发能走到的所有 0，一定在圈外。
+</li>
+<li>为了不用特判四条边，在方阵<strong>外面再包一圈虚拟的 0</strong>，从最外面的角落开始灌。
+</li>
+<li>灌完以后：被灌到的 0 还输出 0；没被灌到的 0 输出 2；1 原样输出。
+</li>
+<li>复杂度 <span class="math">$O(n^2)$</span>，<span class="math">$n\le 30$</span> 随便过。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p>由数字 <span class="math">$0$</span> 组成的方阵中，有一任意形状的由数字 <span class="math">$1$</span> 构成的闭合圈。现要求把闭合圈内的所有空间都填写成 <span class="math">$2$</span>。</p>
+<p>如果从某个 <span class="math">$0$</span> 出发，只向上下左右 <span class="math">$4$</span> 个方向移动且仅经过其他 <span class="math">$0$</span> 的情况下，无法到达方阵的边界，就认为这个 <span class="math">$0$</span> <strong>在闭合圈内</strong>。闭合圈不一定是环形的，可以是任意形状，但保证<strong>闭合圈内</strong>的 <span class="math">$0$</span> 是连通的。</p>
+<p><strong>输入格式</strong>：第一行一个整数 <span class="math">$n(1\le n\le 30)$</span>，接下来 <span class="math">$n$</span> 行，每行 <span class="math">$n$</span> 个由 <span class="math">$0$</span> 和 <span class="math">$1$</span> 组成的数。</p>
+<p><strong>输出格式</strong>：输出填好 <span class="math">$2$</span> 的完整方阵。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>一个 <span class="math">$n\times n$</span> 的 0/1 方阵，中间有一圈 1 围成一个封闭的圈。 圈里面的 0 全部改成 2，别的都不动。 输出时每个数后面跟一个空格。</p></blockquote>
+<p><strong>关键一句</strong>：题目已经告诉你判断标准了 —— <strong>走不到边界 = 在圈里</strong>。这句话就是解法。</p>
+<hr>
+<h2 id="②-样例-一步一步走">② 样例（一步一步走）</h2>
+<h3 id="输入">输入</h3>
+<pre><code>6
+0 0 0 0 0 0
+0 0 1 1 1 1
+0 1 1 0 0 1
+1 1 0 0 0 1
+1 0 0 0 0 1
+1 1 1 1 1 1</code></pre>
+<h3 id="输出">输出</h3>
+<pre><code>0 0 0 0 0 0
+0 0 1 1 1 1
+0 1 1 2 2 1
+1 1 2 2 2 1
+1 2 2 2 2 1
+1 1 1 1 1 1</code></pre>
+<h3 id="为什么是这样-按-灌水-的顺序看">为什么是这样（按"灌水"的顺序看）</h3>
+<p><strong>第 0 步：在方阵外面包一圈虚拟的 0。</strong></p>
+<pre><code>  ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆          ◆ = 虚拟格子，可以先当成 0
+  ◆ 0 0 0 0 0 0 ◆
+  ◆ 0 0 1 1 1 1 ◆
+  ◆ 0 1 1 0 0 1 ◆
+  ◆ 1 1 0 0 0 1 ◆
+  ◆ 1 0 0 0 0 1 ◆
+  ◆ 1 1 1 1 1 1 ◆
+  ◆ ◆ ◆ ◆ ◆ ◆ ◆ ◆</code></pre>
+<p><strong>第 1 步：从最外面的角落 <span class="math">$(0,0)$</span> 开始，只踩 0，四个方向能走就走。</strong> 这一圈虚拟格子全是 0，所以会先绕着方阵外面走一圈，然后<strong>从四条边的 0 往里面灌</strong>。</p>
+<p><strong>第 2 步：看每一行的 0 有没有被灌到。</strong></p>
+<table>
+<thead><tr><th>行</th><th>这一行里的 0</th><th>灌得到吗</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>全是 0</td><td>灌得到（就是边界）</td><td>还是 0</td></tr>
+<tr><td>2</td><td><span class="math">$(2,1),(2,2)$</span></td><td>从 <span class="math">$(1,1)$</span> 下来就能到</td><td>还是 0</td></tr>
+<tr><td>3</td><td><span class="math">$(3,1)$</span> ；<span class="math">$(3,4),(3,5)$</span></td><td><span class="math">$(3,1)$</span> 从上面灌得到；<span class="math">$(3,4)$</span> 上下左右全是 1/圈内</td><td>0 ； 2</td></tr>
+<tr><td>4</td><td><span class="math">$(4,3),(4,4),(4,5)$</span></td><td>左边是 1、上面是 1、下面是 0 但那个 0 也在圈里</td><td>2</td></tr>
+<tr><td>5</td><td><span class="math">$(5,2),(5,3),(5,4),(5,5)$</span></td><td>上面是 1 或圈内的 0，下面是墙</td><td>2</td></tr>
+<tr><td>6</td><td>没有 0</td><td>——</td><td>——</td></tr>
+</tbody></table>
+<p><strong>第 3 步：对照答案。</strong></p>
+<p>第 3 行原本是 <code>0 1 1 0 0 1</code>，第 4、5 个 0 在圈里 → 变成 <code>0 1 1 2 2 1</code> ✔ 第 4 行原本是 <code>1 1 0 0 0 1</code>，三个 0 全在圈里 → <code>1 1 2 2 2 1</code> ✔ 第 5 行原本是 <code>1 0 0 0 0 1</code>，四个 0 全在圈里 → <code>1 2 2 2 2 1</code> ✔</p>
+<blockquote><p><strong>讲课时可以停在这里问一句</strong>：为什么 <span class="math">$(3,4)$</span> 明明是第 3 行，左右都是 0，却算"圈里"？ 因为往左走到 <span class="math">$(3,3)$</span> 是 1，往右是 <span class="math">$(3,6)$</span> 也是 1，往上是 <span class="math">$(2,4)=1$</span>，往下是 <span class="math">$(4,4)$</span>， 而 <span class="math">$(4,4)$</span> 往下的 <span class="math">$(5,4)$</span> 再往下就是第 6 行全 1 —— <strong>四面八方都被 1 封死了，摸不到边界。</strong></p></blockquote>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-把-在圈里-翻译成一句能写代码的话">第 1 步：把"在圈里"翻译成一句能写代码的话</h3>
+<p>题目原话是"从它出发走不到边界"。如果真按这句话做，就要<strong>对每一个 0 分别判一次</strong>，很啰嗦。</p>
+<h3 id="第-2-步-反过来想">第 2 步：反过来想</h3>
+<ul>
+<li>从边界出发、能走到的 0 —— 100% 在圈外；
+</li>
+<li>剩下的 0 —— 只能是圈里。
+</li>
+</ul>
+<p><strong>为什么？</strong> 因为方阵被那一圈 1 分成"外面"和"里面"两块，两块之间不连通。 从外面出发只可能走遍外面那一块，走不到里面。</p>
+<blockquote><p>这一步是整道题的思想：<strong>"谁在圈里"不好判，"谁在圈外"很好判，那就判圈外。</strong></p></blockquote>
+<h3 id="第-3-步-怎么-从边界出发-最省事">第 3 步：怎么"从边界出发"最省事</h3>
+<p>四条边上有很多 0，逐个当起点也行，但要特判很多情况。 <strong>包一圈虚拟格子</strong>：把数组开成 <span class="math">$(n+2)\times(n+2)$</span>，第 0 行、第 <span class="math">$n+1$</span> 行、第 0 列、第 <span class="math">$n+1$</span> 列全是 0。 这样"外面的一整圈"就连在一起了，从 <span class="math">$(0,0)$</span> 这一个点出发就够了。</p>
+<h3 id="第-4-步-灌水怎么写">第 4 步：灌水怎么写</h3>
+<p>一个递归：</p>
+<pre><code>dfs(x, y):
+    如果 (x,y) 越界 或 不是 0：返回
+    标记 (x,y) 已经灌到（改成 3）
+    四个邻居各 dfs 一次</code></pre>
+<ul>
+<li>"改成 3"是为了<strong>区分"还没灌的 0"和"灌过的 0"</strong>，顺便防止死循环（3 不是 0，再进来会直接返回）。
+</li>
+<li>为什么不会重复灌？因为灌过一次就变成 3 了。
+</li>
+</ul>
+<h3 id="第-5-步-输出">第 5 步：输出</h3>
+<p>扫一遍原来的 <span class="math">$n\times n$</span>：</p>
+<ul>
+<li>是 3 → 输出 <code>0</code>（灌得到的 0 还是 0）
+</li>
+<li>是 0 → 输出 <code>2</code>（灌不到的 0 在圈里）
+</li>
+<li>是 1 → 输出 <code>1</code>
+</li>
+</ul>
+<h3 id="复杂度">复杂度</h3>
+<p>每个格子最多被访问一次，<span class="math">$O(n^2)$</span>，<span class="math">$n\le 30$</span> 是 <span class="math">$900$</span> 个格子，瞬间跑完。</p>
+<h3 id="两个容易踩的坑">⚠️ 两个容易踩的坑</h3>
+<p><strong>坑 1：数组只开 <span class="math">$n\times n$</span>，忘了外面那一圈。</strong> 那就得对四条边分别找起点，代码会变长，而且容易漏。</p>
+<p><strong>坑 2：把"灌过的 0"和"圈里的 0"搞混。</strong> 灌过的要输出 0，没灌的才输出 2。用 3 做标记就是为了不再混淆。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T1：填涂颜色（P1162）—— 从圈外往里灌水
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int dx[] = {-1, 1, 0, 0}, dy[] = {0, 0, -1, 1};
+int n, a[35][35];
+
+void dfs(int x, int y) {
+    if (x &lt; 0 || x &gt; n + 1 || y &lt; 0 || y &gt; n + 1) return;
+    if (a[x][y] != 0) return;
+    a[x][y] = 3;                        // 3 表示"从外面灌得到"
+    for (int k = 0; k &lt; 4; k++) dfs(x + dx[k], y + dy[k]);
+}
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= n; j++) cin &gt;&gt; a[i][j];
+    dfs(0, 0);                          // 方阵外面还有一圈虚拟的 0，从角落开始灌
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (a[i][j] == 3)      cout &lt;&lt; 0;   // 灌得到的 0 还是 0
+            else if (a[i][j] == 0) cout &lt;&lt; 2;   // 灌不到的 0 在圈里，涂成 2
+            else                   cout &lt;&lt; 1;   // 墙不动
+            cout &lt;&lt; ' ';
+        }
+        cout &lt;&lt; '\n';
+    }
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>a[35][35]</code>：比 <span class="math">$n\le 30$</span> 多留几格，正好装下外面那一圈。
+</li>
+<li><code>dfs(0,0)</code>：从虚拟的外圈角落开始灌。
+</li>
+<li>越界判断写成 <code>x&lt;0 || x&gt;n+1 || y&lt;0 || y&gt;n+1</code>，因为可用的下标是 <span class="math">$0\sim n+1$</span>。
+</li>
+<li>输出时每个数后面都跟一个空格，换行用 <code>'\n'</code>。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"怎么判断一个 0 在不在圈里？"</strong> —— 让学生自己把题目那句话翻译成"走不到边界"。
+</li>
+<li><strong>"为什么从边界开始灌，剩下的一定在圈里？"</strong> —— 因为 1 把方阵切成了互不相通的两块。
+</li>
+<li><strong>"外面为什么要包一圈？"</strong> —— 把四条边的起点合成一个，少写特判。
+</li>
+<li><strong>"标记用 3 行不行？用 -1 行不行？"</strong> —— 都行，只要不是 0 和 1。
+</li>
+<li><strong>"如果圈有两个呢？"</strong> —— 这题保证只有一个；有两个也能做，从外面灌一次，剩下的全是圈里（只是分不清是哪个圈的）。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>"走不到边界"反过来就是"从边界灌不到"——包一圈虚拟格子，从一个角灌一遍，剩下的 0 全是 2。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

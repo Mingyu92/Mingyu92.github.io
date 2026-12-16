@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08_T8_课程依赖</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html">T4 机器人路径</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html" class="active">T8 课程依赖</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#样例-1">样例 1</a>
+<a class="lv3" href="#为什么是这-5-门">为什么是这 5 门</a>
+<a class="lv3" href="#样例-2">样例 2</a>
+<a class="lv3" href="#样例-3">样例 3</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-把-依赖-画成有向边">第 1 步：把&quot;依赖&quot;画成有向边</a>
+<a class="lv3" href="#第-2-步-dfs-的顺序为什么就是答案">第 2 步：DFS 的顺序为什么就是答案</a>
+<a class="lv3" href="#第-3-步-怎么发现环">第 3 步：怎么发现环</a>
+<a class="lv3" href="#第-4-步-只搜主修课">第 4 步：只搜主修课</a>
+<a class="lv3" href="#第-5-步-为什么是-最少">第 5 步：为什么是&quot;最少&quot;</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv3" href="#坑">⚠️ 坑</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t8-课程依赖-cf770c-online-courses-in-bsu">T8 —— 课程依赖（CF770C · Online Courses In BSU）</h1>
+<blockquote><p>题目ID：CF770C · 难度 黄偏绿 · 时间 2s</p>
+<p>本题考的是：<strong>依赖关系 = 有向边；能修完 = 无环；修课顺序 = 拓扑序</strong></p>
+<p>一句话：把"课程 <span class="math">$\to$</span> 它依赖的课"连成有向边，从每个主修课出发 DFS，<strong>后序</strong>（先修完前置，再把自己放进去）就是修课顺序；路上撞见正在搜的点，说明有环，输出 <span class="math">$-1$</span>。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>第 <span class="math">$i$</span> 门课依赖 <span class="math">$v_1,v_2,\dots$</span> —— 就是 <span class="math">$i$</span> 指向这些 <span class="math">$v$</span> 的有向边，<span class="math">$v$</span> 必须<strong>先修</strong>。
+</li>
+<li>从每门主修课出发做 DFS；只在"所有前置都处理完"之后，才把自己加入答案。
+</li>
+<li>这个顺序天然满足：前置一定排在自己前面。
+</li>
+<li>DFS 中如果走到一个<strong>正在搜索栈里</strong>的点，说明有环（A 依赖 B、B 又依赖 A），修不完 → <span class="math">$-1$</span>。
+</li>
+<li>只需要考虑主修课能走到的那些课，其余的不用修。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p>共有 <span class="math">$n$</span> 门课，Polycarp 要拿到专业证书，必须通过 <span class="math">$k$</span> 门主修课。 每门课可能有若干门前置课（修它之前必须先修完前置）。求<strong>最少</strong>要修多少门课、按什么顺序修。</p>
+<p><strong>输入</strong>：</p>
+<ul>
+<li>第一行 <span class="math">$n,k$</span>；
+</li>
+<li>第二行 <span class="math">$k$</span> 个主修课编号；
+</li>
+<li>接下来 <span class="math">$n$</span> 行，第 <span class="math">$i$</span> 行第一个数 <span class="math">$t_i$</span> 是依赖数，后面 <span class="math">$t_i$</span> 个数是课程 <span class="math">$i$</span> 依赖的课（先修课）。
+</li>
+</ul>
+<p><strong>输出</strong>：不行输出 <span class="math">$-1$</span>；否则第一行输出课程数 <span class="math">$m$</span>，第二行输出顺序（任意合法顺序）。</p>
+<p><span class="math">$1\le k\le n\le10^5$</span>，<span class="math">$\sum t_i\le10^5$</span>。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>一张有向图：<span class="math">$i\to v$</span> 表示"修 <span class="math">$i$</span> 之前要先修 <span class="math">$v$</span>"。 从若干"必须修"的课出发，把它们的全部前置都修了，输出一个合法顺序；有环就输出 <span class="math">$-1$</span>。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="样例-1">样例 1</h3>
+<pre><code>6 2
+5 3
+0
+0
+0
+2 2 1
+1 4
+1 5</code></pre>
+<pre><code>5
+1 2 3 4 5 </code></pre>
+<p>（或者别的合法顺序，比如 <code>2 1 4 5 3</code>。）</p>
+<h3 id="为什么是这-5-门">为什么是这 5 门</h3>
+<p>把依赖画出来（箭头指向"先修"）：</p>
+<pre><code>3            （主修，没有前置）
+5 → 4 → 1
+      ↘ 2</code></pre>
+<ul>
+<li>主修 5：要先修 4；4 要先修 2 和 1 → 需要 <span class="math">$\{5,4,2,1\}$</span>
+</li>
+<li>主修 3：没有前置 → 需要 <span class="math">$\{3\}$</span>
+</li>
+</ul>
+<p>一共 <span class="math">$4+1=5$</span> 门 ✔</p>
+<p>第 6 门课依赖 5，但没人需要第 6 门，所以<strong>不用修</strong>。</p>
+<blockquote><p>一个合法顺序：<code>1 2 4 5 3</code>。检验：每门课的前置都在它前面 ✔</p></blockquote>
+<h3 id="样例-2">样例 2</h3>
+<pre><code>9 3
+3 9 5
+0
+0
+3 9 4 5
+0
+0
+1 8
+1 6
+1 2
+2 1 2</code></pre>
+<pre><code>6
+1 2 9 4 5 3 </code></pre>
+<p>主修 <span class="math">$\{3,9,5\}$</span>：3 依赖 9、4、5；9 依赖 1、2 → 需要 <span class="math">$\{1,2,3,4,5,9\}$</span> 共 6 门 ✔</p>
+<h3 id="样例-3">样例 3</h3>
+<pre><code>3 3
+1 2 3
+1 2
+1 3
+1 1</code></pre>
+<pre><code>-1</code></pre>
+<p>1 依赖 2，2 依赖 3，3 又依赖 1 —— 三门上锁，谁都不能先修 → <span class="math">$-1$</span>。</p>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-把-依赖-画成有向边">第 1 步：把"依赖"画成有向边</h3>
+<p>课程 <span class="math">$i$</span> 依赖 <span class="math">$v$</span>，就画一条 <span class="math">$i\to v$</span>。 <strong>含义：沿着箭头走，必须先修箭头指向的课。</strong> 所以答案里，箭头指向的点要排在前面。</p>
+<h3 id="第-2-步-dfs-的顺序为什么就是答案">第 2 步：DFS 的顺序为什么就是答案</h3>
+<p>对一门课 <span class="math">$u$</span> 做 DFS：</p>
+<pre><code>dfs(u):
+    标记 u 正在搜索
+    对 u 的每个前置 v：dfs(v)
+    标记 u 搜索完成
+    把 u 加入答案</code></pre>
+<p><strong>后序</strong>的意思是：<strong>先把自己的前置全部处理完，再把自己放进去</strong>。 所以答案里，任何一门课的前置都已经在它前面了 —— 这正是题目要的。</p>
+<blockquote><p>教学点：为什么"加答案"要放在最后？如果一进门就加，那前置反而排到了后面，顺序就错了。</p></blockquote>
+<h3 id="第-3-步-怎么发现环">第 3 步：怎么发现环</h3>
+<p>DFS 时给每个点三种状态：</p>
+<ul>
+<li><code>0</code> 没访问过；
+</li>
+<li><code>1</code> 正在搜索（在搜索栈里）；
+</li>
+<li><code>2</code> 已经搜完。
+</li>
+</ul>
+<p>如果在搜索过程中走到一个<strong>状态为 1</strong> 的点，说明"绕回来"了 —— A 依赖 B，B 又依赖 A，永远修不完 → 输出 <span class="math">$-1$</span>。</p>
+<h3 id="第-4-步-只搜主修课">第 4 步：只搜主修课</h3>
+<p>从每门主修课出发搜一次。已经搜完（状态 2）的点直接跳过，不会重复加入答案。 没被主修课"牵连"到的课（比如样例 1 的 6 号课）根本不用管。</p>
+<h3 id="第-5-步-为什么是-最少">第 5 步：为什么是"最少"</h3>
+<p>答案里的每门课都是"某门主修课的前置链上必须修的"，少一门都修不下去， 所以这个数量就是最少课程数。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>每个点和每条边各访问一次，<span class="math">$O(n+\sum t_i)\le 2\times10^5$</span>。</p>
+<h3 id="坑">⚠️ 坑</h3>
+<p><strong>坑 1：递归写 DFS 爆栈。</strong> <span class="math">$n=10^5$</span> 的链会递归 <span class="math">$10^5$</span> 层，C++ 默认栈可能撑不住，<strong>用栈模拟</strong>。 <strong>坑 2：忘了检查"已经搜完"的点。</strong> 同一个前置可能被多门主修课用到，会重复输出。 <strong>坑 3：环只在主修课能走到的地方才有意义。</strong> 本题 DFS 从主修课出发，天然只看相关部分。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T8：课程依赖（CF770C）—— 从主修课出发 DFS，后序就是修课顺序
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+vector&lt;int&gt; g[100005], ans, stk;
+int st[100005], it[100005];
+bool bad;
+
+void dfs(int s) {
+    if (st[s] == 2) return;                 // 这门课早就修完了
+    stk.clear(); stk.push_back(s); st[s] = 1; it[s] = 0;
+    while (!stk.empty()) {
+        int u = stk.back();
+        if (it[u] &lt; (int)g[u].size()) {
+            int v = g[u][it[u]++];
+            if (st[v] == 1) { bad = true; return; }    // 撞上还在栈里的点 = 有环
+            if (st[v] == 0) { st[v] = 1; it[v] = 0; stk.push_back(v); }
+        } else {
+            st[u] = 2;                                 // 所有前置都修完了
+            ans.push_back(u);
+            stk.pop_back();
+        }
+    }
+}
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, k; cin &gt;&gt; n &gt;&gt; k;
+    vector&lt;int&gt; main_course(k);
+    for (auto &amp;x : main_course) cin &gt;&gt; x;
+    for (int i = 1; i &lt;= n; i++) {
+        int t; cin &gt;&gt; t;
+        g[i].resize(t);
+        for (auto &amp;v : g[i]) cin &gt;&gt; v;                 // i 依赖 v：先修 v 再修 i
+    }
+    for (int c : main_course) {
+        dfs(c);
+        if (bad) { cout &lt;&lt; -1 &lt;&lt; '\n'; return 0; }
+    }
+    cout &lt;&lt; ans.size() &lt;&lt; '\n';
+    for (int x : ans) cout &lt;&lt; x &lt;&lt; ' ';
+    cout &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>g[i]</code> 存课程 <span class="math">$i$</span> 的前置列表。
+</li>
+<li>手动栈 <code>stk</code> 存 <code>(当前点, 下一个要处理的前置下标)</code>，避免递归爆栈。
+</li>
+<li>走到状态 1 的点 → <code>bad = true</code>。
+</li>
+<li>一个点的前置全部处理完，才 <code>ans.push_back(u)</code>。
+</li>
+<li>主修课逐个出发；任何一次发现环就输出 $-1`。
+</li>
+</ul>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"箭头 <span class="math">$i\to v$</span> 是什么意思？"</strong> —— 先修 <span class="math">$v$</span>，再修 <span class="math">$i$</span>。
+</li>
+<li><strong>"为什么把自己加入答案要放在最后？"</strong> —— 前置必须先出现在答案里。
+</li>
+<li><strong>"怎么判断有环？"</strong> —— 搜索中碰到"正在搜索"的点。
+</li>
+<li><strong>"样例 1 的 6 号课为什么不用修？"</strong> —— 没有主修课依赖它。
+</li>
+<li><strong>"<span class="math">$n=10^5$</span> 时递归会不会爆栈？"</strong> —— 会，所以要手写栈。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>依赖是有向边，DFS 后序就是修课顺序；撞上搜索栈里的点就是环。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>

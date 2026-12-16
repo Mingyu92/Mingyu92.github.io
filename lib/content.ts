@@ -4,12 +4,28 @@ import projectsData from "@/content/projects.json";
 import labData from "@/content/lab.json";
 import honorsData from "@/content/honors.json";
 import knowledgeData from "@/lib/knowledge-data.json";
-import type { SiteConfig, KnowledgeChunk, HonorRecord } from "./types";
+import type { SiteConfig, KnowledgeChunk, HonorRecord, LabData, LabCase } from "./types";
 
 export const site = siteData as SiteConfig;
 export const about = aboutData;
 export const projects = projectsData.projects;
-export const lab = labData;
+
+const rawLab = labData as unknown as LabData;
+const labCases: LabCase[] = [];
+rawLab.dimensions.forEach((dim) => {
+  dim.items.forEach((item) => {
+    labCases.push({
+      ...item,
+      no: String(labCases.length + 1).padStart(2, "0"),
+      category: dim.id,
+      categoryLabel: dim.label,
+      homeLine: item.homeLine ?? item.oneLine,
+      year: "2026",
+    });
+  });
+});
+
+export const lab: LabData & { cases: LabCase[] } = { ...rawLab, cases: labCases };
 export const honors = honorsData as {
   source: string;
   generated: string;

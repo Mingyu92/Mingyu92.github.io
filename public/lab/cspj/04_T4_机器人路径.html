@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04_T4_机器人路径</title>
+<style>
+:root{--bg:#fbfaf7;--ink:#1c1b19;--muted:#6b6660;--line:#e3ded4;
+--accent:#8a4b2a;--code-bg:#f3f0e9;--quote-bg:#f6f2ea;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto;}
+nav{position:sticky;top:0;height:100vh;overflow-y:auto;width:266px;flex:0 0 266px;
+padding:22px 14px 40px;border-right:1px solid var(--line);font-size:13.5px;
+background:#f7f4ee;}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:3px 8px;
+border-radius:5px;line-height:1.5;}
+nav a:hover{background:#ece6da;color:var(--ink);}
+nav a.lv1{color:var(--ink);font-weight:700;margin-top:14px;font-size:14px;}
+nav a.lv2{color:var(--muted);font-weight:400;}
+nav a.lv3{padding-left:20px;font-size:12.5px;}
+nav a.active{background:#e6ddcc;color:var(--ink);}
+main{flex:1;min-width:0;padding:40px 52px 120px;max-width:1010px;}
+h1{font-size:28px;margin:8px 0 22px;padding-bottom:12px;
+border-bottom:2px solid var(--accent);font-weight:700;line-height:1.4;}
+h2{font-size:22px;margin:44px 0 14px;padding-left:12px;
+border-left:4px solid var(--accent);font-weight:700;}
+h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;}
+h4{font-size:16.5px;margin:22px 0 8px;font-weight:700;color:#3a3630;}
+p{margin:11px 0;}
+a{color:var(--accent);}
+strong{font-weight:700;color:#141310;}
+hr{border:0;border-top:1px dashed var(--line);margin:32px 0;}
+code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;
+background:var(--code-bg);padding:2px 6px;border-radius:4px;font-size:14px;
+color:#7a3312;word-break:break-word;}
+pre{background:#1f1e1c;color:#eae6df;padding:16px 18px;border-radius:9px;
+overflow-x:auto;line-height:1.62;margin:16px 0;border:1px solid #302e2a;}
+pre code{background:none;color:inherit;padding:0;font-size:13.6px;
+white-space:pre;word-break:normal;}
+blockquote{margin:16px 0;padding:12px 18px;background:var(--quote-bg);
+border-left:4px solid #c9a227;border-radius:0 7px 7px 0;color:#3d3933;}
+blockquote p{margin:6px 0;}
+blockquote ul,blockquote ol{margin:6px 0 6px 4px;}
+table{border-collapse:collapse;margin:18px 0;font-size:15px;width:100%;
+background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;
+vertical-align:top;}
+th{background:#f0ebe0;font-weight:700;white-space:nowrap;}
+tbody tr:nth-child(even){background:#faf8f4;}
+ul,ol{margin:11px 0;padding-left:26px;}
+li{margin:5px 0;}
+li ul,li ol{margin:5px 0;}
+.topbar{display:none;}
+@media(max-width:1000px){
+ .layout{display:block}
+ nav{position:static;width:auto;height:auto;flex:none;border-right:0;
+  border-bottom:1px solid var(--line);max-height:none;}
+ main{padding:24px 20px 80px;}
+}
+@media print{
+ nav{display:none}
+ main{padding:0;max-width:none;}
+ pre{background:#f5f5f5;color:#111;border:1px solid #ccc;}
+ blockquote{background:#fafafa;}
+ body{font-size:11.5pt;}
+ h2{page-break-after:avoid;}
+ pre,table,blockquote{page-break-inside:avoid;}
+}
+/* 数学公式没渲染完之前先藏着，免得看到一排 $$ */
+.mj-loading .math{visibility:hidden;}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%;}
+/* 题目标题下的原题链接条 */
+p.problink{margin:-8px 0 20px;padding:7px 12px;background:#f2ede2;
+border-radius:7px;font-size:14.5px;border-left:3px solid var(--accent);}
+p.problink a{font-weight:600;text-decoration:none;}
+p.problink a:hover{text-decoration:underline;}
+</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: {
+    pageReady: function () {
+      return MathJax.startup.defaultPageReady().then(function () {
+        document.body.classList.remove('mj-loading');
+      });
+    }
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="mj-loading">
+<div class="layout">
+<nav><a href="index.html">🏠 首页</a>
+<a class="lv1" href="00_总纲.html">总纲 · 速查</a>
+<a class="lv1" href="01_T1_填涂颜色.html">T1 填涂颜色</a>
+<a class="lv1" href="02_T2_迷宫统计.html">T2 迷宫统计</a>
+<a class="lv1" href="03_T3_连通图.html">T3 连通图</a>
+<a class="lv1" href="04_T4_机器人路径.html" class="active">T4 机器人路径</a>
+<a class="lv2" href="#30-秒回顾">⚡ 30 秒回顾</a>
+<a class="lv2" href="#①-题目描述">① 题目描述</a>
+<a class="lv3" href="#简易版题意">简易版题意</a>
+<a class="lv2" href="#②-样例">② 样例</a>
+<a class="lv3" href="#样例-1">样例 1</a>
+<a class="lv3" href="#为什么是-luurrddl">为什么是 `LUURRDDL`</a>
+<a class="lv3" href="#样例-2">样例 2</a>
+<a class="lv2" href="#③-解题思路">③ 解题思路</a>
+<a class="lv3" href="#第-1-步-找到-s">第 1 步：找到 $S$</a>
+<a class="lv3" href="#第-2-步-为什么-不回头-就够了">第 2 步：为什么&quot;不回头&quot;就够了</a>
+<a class="lv3" href="#第-3-步-把-走-写出来">第 3 步：把&quot;走&quot;写出来</a>
+<a class="lv3" href="#第-4-步-什么时候停">第 4 步：什么时候停</a>
+<a class="lv3" href="#第-5-步-为什么一定走得通">第 5 步：为什么一定走得通</a>
+<a class="lv3" href="#复杂度">复杂度</a>
+<a class="lv2" href="#④-正解代码">④ 正解代码</a>
+<a class="lv3" href="#代码逐段说明">代码逐段说明</a>
+<a class="lv2" href="#⑤-课堂提问设计">⑤ 课堂提问设计</a>
+<a class="lv3" href="#一句话总结">一句话总结</a>
+<a class="lv1" href="05_T5_连连看.html">T5 连连看</a>
+<a class="lv1" href="06_T6_m着色问题.html">T6 m着色问题</a>
+<a class="lv1" href="07_T7_迷宫.html">T7 迷宫</a>
+<a class="lv1" href="08_T8_课程依赖.html">T8 课程依赖</a>
+<a class="lv1" href="09_T9_最后的迷宫.html">T9 最后的迷宫</a>
+<a class="lv1" href="10_T10_城堡.html">T10 城堡</a>
+<a class="lv1" href="11_T11_大胖子走迷宫.html">T11 大胖子走迷宫</a>
+<a class="lv1" href="12_T12_迷宫探险.html">T12 迷宫探险</a></nav>
+<main>
+<h1 id="t4-机器人路径-cf648c-путь-робота">T4 —— 机器人路径（CF648C · Путь Робота）</h1>
+<blockquote><p>题目ID：CF648C（Codeforces 原题，洛谷题面是俄文）· 难度 橙偏黄 · 时间 2s</p>
+<p>本题考的是：<strong>看清"环"这个特殊结构，然后顺着走</strong></p>
+<p>一句话：环上的每个格子<strong>恰好有两个环上的邻居</strong>。从 <span class="math">$S$</span> 出发，每次选"除了来时那格"的另一个，一路走到回到 <span class="math">$S$</span>，就是答案。</p></blockquote>
+<hr>
+<h2 id="30-秒回顾">⚡ 30 秒回顾</h2>
+<blockquote><ol>
+<li>除了 <code>.</code> 以外的格子（<code>*</code> 和 <code>S</code>）围成<strong>一个简单环</strong>：不自交、不贴角。
+</li>
+<li>简单环上每个格子只有两个相邻格子，而且<strong>必定一进一出</strong>。
+</li>
+<li>从 <span class="math">$S$</span> 出发，随便挑一个环上的邻居走进去；之后每一步都<strong>不走来时的那格</strong>。
+</li>
+<li>走到某一步只剩"来时的格子"和"<span class="math">$S$</span>"，那就是绕完一圈了，走回 <span class="math">$S$</span> 结束。
+</li>
+<li>两个方向都行，题面说任意方向都可以。
+</li>
+</ol></blockquote>
+<hr>
+<h2 id="①-题目描述">① 题目描述</h2>
+<p>给一个 <span class="math">$n\times m$</span> 的格子图（<span class="math">$3\le n,m\le100$</span>），格子里是 <code>.</code>、<code>*</code>、<code>S</code>。</p>
+<ul>
+<li>所有 <code>*</code> 和 <code>S</code> 连成一个<strong>简单环</strong>：能一次走遍每个格子且不重复，不自己交叉、也不自己贴角；
+</li>
+<li>环以外全是 <code>.</code>，机器人不能踩 <code>.</code>；
+</li>
+<li><span class="math">$S$</span> 是机器人的起点，也在环上。
+</li>
+</ul>
+<p>机器人每一步走一格，用 <code>U</code>（上）<code>D</code>（下）<code>L</code>（左）<code>R</code>（右）表示。 要求输出一串命令：从 <span class="math">$S$</span> 出发，把环上每个格子<strong>正好走一次</strong>，最后回到 <span class="math">$S$</span>。方向不限。</p>
+<h3 id="简易版题意">简易版题意</h3>
+<blockquote><p>有一圈 <code>*</code> 围成的环，<span class="math">$S$</span> 是环上的一个点。 沿着环走一圈回到 <span class="math">$S$</span>，把每一步的方向（U/D/L/R）输出出来。</p></blockquote>
+<hr>
+<h2 id="②-样例">② 样例</h2>
+<h3 id="样例-1">样例 1</h3>
+<pre><code>3 3
+***
+*.*
+*S*</code></pre>
+<pre><code>LUURRDDL</code></pre>
+<h3 id="为什么是-luurrddl">为什么是 <code>LUURRDDL</code></h3>
+<p>先画出来（<span class="math">$S$</span> 在第 3 行第 2 列）：</p>
+<pre><code>　 列1 列2 列3
+行1  *   *   *
+行2  *   .   *
+行3  *   S   *</code></pre>
+<p>中间那个 <code>.</code> 是洞，机器人不能进去。环就是外面一圈 8 个格子。</p>
+<p><strong>从 <span class="math">$S$</span> 出发，向左走</strong>，然后一路沿着环：</p>
+<table>
+<thead><tr><th>第几步</th><th>走到哪（行,列）</th><th>方向</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><span class="math">$(3,2)$</span> 起点 <span class="math">$S$</span></td><td>——</td></tr>
+<tr><td>1</td><td><span class="math">$(3,1)$</span></td><td><code>L</code></td></tr>
+<tr><td>2</td><td><span class="math">$(2,1)$</span></td><td><code>U</code></td></tr>
+<tr><td>3</td><td><span class="math">$(1,1)$</span></td><td><code>U</code></td></tr>
+<tr><td>4</td><td><span class="math">$(1,2)$</span></td><td><code>R</code></td></tr>
+<tr><td>5</td><td><span class="math">$(1,3)$</span></td><td><code>R</code></td></tr>
+<tr><td>6</td><td><span class="math">$(2,3)$</span></td><td><code>D</code></td></tr>
+<tr><td>7</td><td><span class="math">$(3,3)$</span></td><td><code>D</code></td></tr>
+<tr><td>8</td><td><span class="math">$(3,2)$</span> 回到 <span class="math">$S$</span></td><td><code>L</code></td></tr>
+</tbody></table>
+<p>连起来就是 <code>LUURRDDL</code>，正好 8 步：7 个 <code>*</code> 各走一次，最后一步回到起点 $ ✔</p>
+<blockquote><p><strong>为什么不会走错？</strong> 看第 2 步走到 <span class="math">$(2,1)$</span> 时：它旁边环上的格子只有 <span class="math">$(3,1)$</span>（来路）和 <span class="math">$(1,1)$</span>， 排除来路，只剩一个选择。<strong>环上每个格子都恰好两个邻居</strong>，所以"不回头"就永远不会迷路。</p></blockquote>
+<h3 id="样例-2">样例 2</h3>
+<pre><code>6 7
+.***...
+.*.*...
+.*.S**.
+.*...**
+.*....*
+.******</code></pre>
+<p>输出可以是 <code>UULLDDDDDRRRRRUULULL</code>，也可以是别的（从 <span class="math">$S$</span> 往另一个方向绕）。</p>
+<hr>
+<h2 id="③-解题思路">③ 解题思路</h2>
+<h3 id="第-1-步-找到-s">第 1 步：找到 <span class="math">$S$</span></h3>
+<p>读图时顺手记下 <span class="math">$S$</span> 的位置，并把 <code>S</code> 当成环上的一格（后面判断"能不能踩"时，<code>*</code> 和 <code>S</code> 都算）。</p>
+<h3 id="第-2-步-为什么-不回头-就够了">第 2 步：为什么"不回头"就够了</h3>
+<p>题目保证了环<strong>不自交、不贴角</strong>，这句话的用处是：</p>
+<ul>
+<li>环上每个格子，在上下左右四个方向里，<strong>恰好有 2 个</strong>是环上的格子（沿环的前后两格）；
+</li>
+<li>不会出现"某个格子有 3 个环上邻居"的情况（那就是分叉了，不是简单环）。
+</li>
+</ul>
+<p>所以站在环上任意一格，除了刚走过来的那一格，<strong>只剩一个</strong>环上邻居可走 —— 不用搜索，直接走。</p>
+<h3 id="第-3-步-把-走-写出来">第 3 步：把"走"写出来</h3>
+<p>维护三个东西：</p>
+<ul>
+<li>当前格 <code>(x,y)</code>；
+</li>
+<li>上一格 <code>(px,py)</code>（来路）；
+</li>
+<li>答案字符串。
+</li>
+</ul>
+<p>每一步：按 U、D、L、R 的顺序试四个方向，找到第一个满足下面三条的格子：</p>
+<ol>
+<li>在格子图内；
+</li>
+<li>不是 <code>.</code>（是 <code>*</code> 或 <code>S</code>）；
+</li>
+<li>不是上一格（不回头）。
+</li>
+</ol>
+<p>走过去，记下方向，更新 <code>(px,py)</code> 和 <code>(x,y)</code>。</p>
+<h3 id="第-4-步-什么时候停">第 4 步：什么时候停</h3>
+<p>当走到的格子是 <span class="math">$S$</span> 时停 —— 这时已经绕完一整圈。 （最后一步回到 <span class="math">$S$</span> 也会被记进答案里，因为题目要求回到起点。）</p>
+<h3 id="第-5-步-为什么一定走得通">第 5 步：为什么一定走得通</h3>
+<p>环是连通的，每个格子有两个环上邻居，所以从 <span class="math">$S$</span> 出发不回头地走，一定会把所有环上格子走完并回到 <span class="math">$S$</span>。 本题不需要判断"有没有环"之类，题面已经保证了。</p>
+<h3 id="复杂度">复杂度</h3>
+<p>环上最多 <span class="math">$10^4$</span> 个格子，每个格子试 4 个方向，<span class="math">$O(nm)$</span>。</p>
+<hr>
+<h2 id="④-正解代码">④ 正解代码</h2>
+<pre><code>// 题目 T4：机器人路径（CF648C）—— 沿环走一圈
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int dx[] = {-1, 1, 0, 0}, dy[] = {0, 0, -1, 1};
+const char dc[] = {'U', 'D', 'L', 'R'};
+char g[105][105];
+
+signed main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n, m; cin &gt;&gt; n &gt;&gt; m;
+    int sx = 0, sy = 0;
+    for (int i = 0; i &lt; n; i++)
+        for (int j = 0; j &lt; m; j++) {
+            cin &gt;&gt; g[i][j];
+            if (g[i][j] == 'S') sx = i, sy = j;
+        }
+    string ans;
+    int x = sx, y = sy, px = -1, py = -1;
+    while (true) {
+        for (int k = 0; k &lt; 4; k++) {
+            int nx = x + dx[k], ny = y + dy[k];
+            if (nx &lt; 0 || nx &gt;= n || ny &lt; 0 || ny &gt;= m) continue;
+            if (g[nx][ny] == '.') continue;          // 环外面的格子不能踩
+            if (nx == px &amp;&amp; ny == py) continue;      // 不走回头路
+            ans += dc[k];
+            px = x; py = y; x = nx; y = ny;
+            break;
+        }
+        if (x == sx &amp;&amp; y == sy) break;               // 回到起点，收工
+    }
+    cout &lt;&lt; ans &lt;&lt; '\n';
+    return 0;
+}</code></pre>
+<h3 id="代码逐段说明">代码逐段说明</h3>
+<ul>
+<li><code>g</code> 用 <code>char</code> 二维数组，下标 <span class="math">$0\sim n-1$</span> / <span class="math">$0\sim m-1$</span>。
+</li>
+<li><code>(px,py)</code> 一开始设成 <span class="math">$(-1,-1)$</span>，表示"还没有来路"，这样第一步不会被自己挡住。
+</li>
+<li>判断 <code>.</code> 就跳过；判断等于来路就跳过。
+</li>
+<li>走到 <span class="math">$S$</span> 就 <code>break</code>，最后输出字符串。
+</li>
+</ul>
+<blockquote><p>小细节：<code>while(true)</code> 里如果四个方向都找不到（正常数据不会发生），循环会原地打转。 因为题面保证了环合法，这里可以放心不写兜底。</p></blockquote>
+<hr>
+<h2 id="⑤-课堂提问设计">⑤ 课堂提问设计</h2>
+<ol>
+<li><strong>"环上的格子有几个环上邻居？"</strong> —— 恰好两个。
+</li>
+<li><strong>"为什么不用 BFS？"</strong> —— 路只有一条，不用找最短路。
+</li>
+<li><strong>"怎么保证不会走回头路？"</strong> —— 记住上一格，跳过它。
+</li>
+<li><strong>"两个方向都行吗？"</strong> —— 行，题面允许。
+</li>
+<li><strong>"如果环上有分叉会怎样？"</strong> —— 这题不会出现；真出现了就得换成 DFS 找环。
+</li>
+</ol>
+<h3 id="一句话总结">一句话总结</h3>
+<blockquote><p><strong>环上每格两个邻居 —— 不回头地走，走回 <span class="math">$S$</span> 就结束。</strong></p></blockquote>
+</main>
+</div>
+<script>
+// 兜底：MathJax 加载失败（比如断网）时 3 秒后也把公式显示出来
+setTimeout(function(){document.body.classList.remove('mj-loading');},3000);
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var best=-1;
+    for(var i=0;i<targets.length;i++){
+      if(targets[i]&&targets[i].getBoundingClientRect().top<120) best=i;
+    }
+    links.forEach(function(a,i){a.classList.toggle('active',i===best);});
+  }
+  window.addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>
+</body>
+</html>
