@@ -31,6 +31,8 @@ export const honors = honorsData as {
   generated: string;
   note: string;
   records: HonorRecord[];
+  rankings?: { id: string; title: string; detail: string; meta: string; issuer: string }[];
+  representative?: string[];
 };
 export const knowledge = knowledgeData as KnowledgeChunk[];
 

@@ -4,7 +4,7 @@ import { honors } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "荣誉展厅",
-  description: "ICPC 金牌、CCPC 银牌、IEEE IoT-J 一作、专利与奖学金：39 条获奖与成果记录。",
+  description: "代表性荣誉（ICPC 金牌、CCPC 银奖、学院推免第一）、学术与综合荣誉（IEEE IoT-J 一作、专利、奖学金）、完整荣誉档案：39 条获奖与成果记录。",
 };
 
 export default function HonorsPage() {
@@ -35,7 +35,7 @@ export default function HonorsPage() {
             </div>
             <div>
               <b>{count("research")}</b>
-              <span>项科研产出</span>
+              <span>项学术成果</span>
             </div>
             <div>
               <b>{withImages}</b>
@@ -46,10 +46,14 @@ export default function HonorsPage() {
       </section>
 
       <div className="wrap">
-        <HonorsWall records={records} />
+        <HonorsWall
+          records={records}
+          rankings={honors.rankings}
+          representativeIds={honors.representative}
+        />
         <p className="honors-note">
-          数据来源：个人获奖统计表（{honors.source}，导入于 {honors.generated}）。按竞赛 / 科研 / 奖学金 / 证书筛选；
-          点开任意一条可查看证书图片。专利尚未授权，统一表述为「申请」；简历与网站不写未经确认的年份与登记号。
+          数据来源：{honors.source}，导入于 {honors.generated}。2026-12-15 / 12-17 逐张核对 20 张证书原文，已校正奖项名称、日期与级别，并对身份证号做打码处理；
+          科研成果与竞赛奖项分开统计；专利尚未授权，统一表述为「申请」；无证书图片的记录保留文字记录，以证书原文为准。
         </p>
       </div>
     </>

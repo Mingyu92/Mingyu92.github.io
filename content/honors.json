@@ -1,7 +1,7 @@
 {
-  "source": "喻花花获奖统计 (1).xlsx",
+  "source": "个人获奖统计表（xlsx）",
   "generated": "2026-12-15",
-  "note": "由 scripts/import_honors.py 从获奖统计表生成。2026-12-15 人工核对全部 20 张证书图片并按证书内容重新对应到获奖记录（源表图片锚点与行错位；重跑导入脚本前需先修正源表）。",
+  "note": "由 scripts/import_honors.py 从获奖统计表生成。2026-12-15 逐张核对 20 张证书并按证书原文校正奖项名称、日期与级别；2026-12-17 再次核对证书并补齐身份证号打码（h-06）；重跑导入脚本前需先修正源表。",
   "records": [
     {
       "id": "H-39",
@@ -15,12 +15,12 @@
     },
     {
       "id": "H-38",
-      "title": "中国大学生程序设计竞赛重庆站-铜牌",
+      "title": "2024 中国大学生程序设计竞赛-女生专场 铜奖",
       "date": "2024-11",
       "issuer": "中国大学生程序设计竞赛组委会",
       "category": "competition",
       "level": "bronze",
-      "rank": 2,
+      "rank": 2.0,
       "images": []
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "id": "H-33",
-      "title": "2024睿智机器人开发者大赛(RAICOM)国家三等奖",
+      "title": "2024 睿抗机器人开发者大赛（RAICOM）国家三等奖",
       "date": "2024-08",
       "issuer": "工业和信息化部人才交流中心",
       "category": "competition",
@@ -179,7 +179,7 @@
     },
     {
       "id": "H-22",
-      "title": "广西师范大学校级三好学生奖学金",
+      "title": "2022–2023 学年校级三好学生",
       "date": "2023-12",
       "issuer": "广西师范大学",
       "category": "scholarship",
@@ -191,19 +191,19 @@
     },
     {
       "id": "H-21",
-      "title": "中国大学生程序设计竞赛重庆站-铜牌",
+      "title": "2023 中国大学生程序设计竞赛-女生专场 铜奖",
       "date": "2023-10",
       "issuer": "中国大学生程序设计竞赛组委会",
       "category": "competition",
       "level": "bronze",
-      "rank": 2,
+      "rank": 2.0,
       "images": [
         "/honors/h-02-1.jpg"
       ]
     },
     {
       "id": "H-20",
-      "title": "第十七届ican大学生创新创业大赛华南赛区决赛三等奖",
+      "title": "2023 年第十七届 iCAN 大学生创新创业大赛 华南赛区决赛三等奖",
       "date": "2023-10",
       "issuer": "ICAN大学生创新创业大赛组织委员会",
       "category": "competition",
@@ -235,7 +235,7 @@
     },
     {
       "id": "H-16",
-      "title": "第十六届中国大学生计算机设计大赛 全国三等奖",
+      "title": "第十六届中国大学生计算机设计大赛 三等奖",
       "date": "2023-07",
       "issuer": "中国大学生计算机设计大赛组织委员会",
       "category": "competition",
@@ -247,7 +247,7 @@
     },
     {
       "id": "H-17",
-      "title": "2023睿智机器人开发者大赛(RAICOM) 广西赛区三等奖",
+      "title": "2023 睿抗机器人开发者大赛（RAICOM）广西赛区 编程技能赛 三等奖",
       "date": "2023-07",
       "issuer": "工业和信息化部人才交流中心",
       "category": "competition",
@@ -259,7 +259,7 @@
     },
     {
       "id": "H-15",
-      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 全国三等奖",
+      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 全国总决赛 C/C++ B组三等奖",
       "date": "2023-06",
       "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
       "category": "competition",
@@ -283,7 +283,7 @@
     },
     {
       "id": "H-13",
-      "title": "中国高校计算机大赛 - 团体程序设计天梯赛 全国三等奖",
+      "title": "2023 中国高校计算机大赛-团体程序设计天梯赛 全国总决赛团队三等奖",
       "date": "2023-05",
       "issuer": "全国高等学校计算机教育研究会",
       "category": "competition",
@@ -295,7 +295,7 @@
     },
     {
       "id": "H-12",
-      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 省级一等奖",
+      "title": "第十四届蓝桥杯全国软件和信息技术专业人才大赛 广西赛区一等奖",
       "date": "2023-04",
       "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
       "category": "competition",
@@ -307,7 +307,7 @@
     },
     {
       "id": "H-10",
-      "title": "The 2023 ICPC China Northwest Provincial Programming Contest 银牌",
+      "title": "The 2022–2023 ICPC China Northwest Provincial Programming Contest 银牌",
       "date": "2023-04",
       "issuer": "ICPC程序设计竞赛组委会",
       "category": "competition",
@@ -319,8 +319,8 @@
     },
     {
       "id": "H-11",
-      "title": "全国大学生数学建模竞赛广西二等奖",
-      "date": "2023-04",
+      "title": "全国大学生数学建模竞赛 广西赛区二等奖（本科组）",
+      "date": "2023",
       "issuer": "中国工业与应用数学学会",
       "category": "competition",
       "level": "second",
@@ -331,8 +331,8 @@
     },
     {
       "id": "H-05",
-      "title": "第五届开源创新大赛-开源代码评注赛 全国二等奖",
-      "date": "2022-11",
+      "title": "第五届开源创新大赛-开源代码评注赛 个人二等奖",
+      "date": "2022-12",
       "issuer": "中国计算机学会",
       "category": "competition",
       "level": "second",
@@ -343,8 +343,8 @@
     },
     {
       "id": "H-06",
-      "title": "第五届开源创新大赛-开源代码评注赛 全国团体二等奖",
-      "date": "2022-11",
+      "title": "第五届开源创新大赛-开源代码评注赛 团体二等奖",
+      "date": "2022-12",
       "issuer": "中国计算机学会",
       "category": "competition",
       "level": "second",
@@ -355,7 +355,7 @@
     },
     {
       "id": "H-07",
-      "title": "2022 ICPC沈阳站国家优秀奖",
+      "title": "2022 ICPC 亚洲区域赛沈阳站 优秀奖",
       "date": "2022-11",
       "issuer": "ICPC程序设计竞赛组委会",
       "category": "competition",
@@ -367,7 +367,7 @@
     },
     {
       "id": "H-08",
-      "title": "2022 ICPC合肥站国家优秀奖",
+      "title": "2022 ICPC 亚洲区域赛合肥站 优秀奖",
       "date": "2022-11",
       "issuer": "ICPC程序设计竞赛组委会",
       "category": "competition",
@@ -379,12 +379,12 @@
     },
     {
       "id": "H-09",
-      "title": "中国大学生程序设计竞赛重庆站 银奖",
+      "title": "2022 中国大学生程序设计竞赛-女生专场 银奖",
       "date": "2022-11",
       "issuer": "中国大学生程序设计竞赛组委会",
       "category": "competition",
-      "level": "record",
-      "rank": 0.0,
+      "level": "silver",
+      "rank": 4.0,
       "images": [
         "/honors/h-01-1.jpg"
       ]
@@ -413,7 +413,7 @@
     },
     {
       "id": "H-02",
-      "title": "第十三届蓝桥杯全国软件和信息技术专业人才大赛 省级二等奖",
+      "title": "第十三届蓝桥杯全国软件和信息技术专业人才大赛 广西赛区二等奖",
       "date": "2022-05",
       "issuer": "蓝桥杯全国软件和信息技术专业人才大赛组委会",
       "category": "competition",
@@ -433,5 +433,19 @@
       "rank": 0.0,
       "images": []
     }
+  ],
+  "rankings": [
+    {
+      "id": "R-01",
+      "title": "学院推免排名第一",
+      "detail": "获推免资格，保研至中南大学",
+      "meta": "本科 · 广西师范大学",
+      "issuer": "广西师范大学"
+    }
+  ],
+  "representative": [
+    "H-24",
+    "H-09",
+    "R-01"
   ]
 }

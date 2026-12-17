@@ -9,7 +9,7 @@ function ItemLink({ link }: { link: LabLink }) {
   const isHash = link.href.startsWith("#");
   const arrow = isHash ? " ↓" : " ↗";
 
-  if (isExternal) {
+  if (isExternal && !isHash) {
     return (
       <a href={link.href} target="_blank" rel="noopener noreferrer">
         {link.label}
@@ -33,6 +33,80 @@ function ItemLink({ link }: { link: LabLink }) {
   );
 }
 
+function LabBrief({ item }: { item: LabItem }) {
+  const rows: { label: string; value?: string }[] = [
+    { label: "需求", value: item.need },
+    { label: "功能", value: item.func },
+    { label: "效果", value: item.effect },
+  ];
+  if (!rows.some((r) => r.value)) return null;
+  return (
+    <dl className="lab-brief">
+      {rows.map((r) =>
+        r.value ? (
+          <div className="lab-brief__row" key={r.label}>
+            <dt>{r.label}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ) : null,
+      )}
+    </dl>
+  );
+}
+
+function LabComparison({ item }: { item: LabItem }) {
+  const c = item.comparison;
+  if (!c) return null;
+  return (
+    <div className="lab-compare" aria-label={c.title}>
+      <div className="lab-compare__head">
+        <b>{c.title}</b>
+        <span className="lab-compare__badge">{c.badge}</span>
+      </div>
+      <div className="lab-compare__grid">
+        <div className="lab-compare__col lab-compare__col--before">
+          <span>{c.beforeLabel}</span>
+          {c.before.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+        <div className="lab-compare__arrow" aria-hidden="true">
+          →
+        </div>
+        <div className="lab-compare__col lab-compare__col--after">
+          <span>{c.afterLabel}</span>
+          {c.after.map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function LabWorkflow({ item }: { item: LabItem }) {
+  const w = item.workflow;
+  if (!w) return null;
+  return (
+    <div className="lab-flow" aria-label={w.title}>
+      <div className="lab-flow__head">
+        <span className="kicker">WORKFLOW</span>
+        <b>{w.title}</b>
+      </div>
+      <ol className="lab-flow__steps">
+        {w.steps.map((step, i) => (
+          <li key={step.label}>
+            <span className="lab-flow__no">{String(i + 1).padStart(2, "0")}</span>
+            <b>{step.label}</b>
+            <small>{step.text}</small>
+          </li>
+        ))}
+      </ol>
+      {w.note ? <p className="lab-flow__note">{w.note}</p> : null}
+    </div>
+  );
+}
+
 function LabCard({
   item,
   onZoom,
@@ -41,7 +115,7 @@ function LabCard({
   onZoom: (image: LabImage, title: string) => void;
 }) {
   return (
-    <article className="lab-item" id={item.id}>
+    <article className={`lab-item lab-item--${item.id}`} id={item.id}>
       <div className="lab-item__top">
         <span className={`lab-kind lab-kind--${item.kindKey}`}>{item.kind}</span>
         <span className="lab-item__status">{item.status}</span>
@@ -49,6 +123,10 @@ function LabCard({
 
       <h3>{item.title}</h3>
       <p className="lab-item__line">{item.oneLine}</p>
+
+      <LabBrief item={item} />
+      <LabWorkflow item={item} />
+      <LabComparison item={item} />
 
       {item.image ? (
         <figure className="lab-item__shot">
@@ -144,6 +222,16 @@ export default function LabShowcase({ dimensions }: { dimensions: LabDimension[]
               ) : null}
             </div>
             <p className="lab-dimension__summary">{dim.summary}</p>
+            {dim.kindLegend ? (
+              <ul className="lab-legend" aria-label="类型说明">
+                {dim.kindLegend.map((k) => (
+                  <li key={k.kindKey}>
+                    <span className={`lab-kind lab-kind--${k.kindKey}`}>{k.label}</span>
+                    <span>{k.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {dim.note ? <p className="lab-dimension__note">{dim.note}</p> : null}
           </header>
 

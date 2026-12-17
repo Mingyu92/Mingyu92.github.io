@@ -37,10 +37,10 @@ Node 版本建议 20+（本机 24 已验证）。
 | `/` | 首屏 SHIYUAN、求职定位、两个核心项目、AI LAB 入口、ASK ME、荣誉、联系 |
 | `/about` | 个人介绍、教育、成长时间线、工作方式、核心优势、现在在做什么 |
 | `/works` | 两个核心项目的案例索引 |
-| `/works/knowledge-graph` | 材料知识图谱：需求、4 个关键决策、链路图、4 张交互图表、成果、边界、截图位 |
-| `/works/compliance` | 金融合规审核：7 类口径、四条链路 F1、改述集对比、置信度、fail-closed、边界 |
-| `/lab` | 11 个 AI 实践案例，可按科研 / 教学 / 产品 / 效率筛选，点开看「AI 做了什么 / 我的判断 / 结果」 |
-| `/honors` | 39 条荣誉：分类筛选、荣誉墙 / 时间轴、证书图片弹窗 |
+| `/works/knowledge-graph` | 材料知识图谱：产品定位与用户需求、产品架构与流程、5 个关键决策、产品界面示意、分组指标口径、成果、后续迭代 |
+| `/works/compliance` | 金融合规审核（离线评测 个人项目）：用户需求、审核链路、关键决策、审核结果示意、指标口径、成果、后续迭代 |
+| `/lab` | 四个维度（产品设计与开发 / Skill 创作 / Agent 与自动化 / 科研与教学）：16 件作品、10 个自研 Skill、3 条工作流；每件写清需求 / 功能 / 效果，区分 AI 功能型与 AI 辅助开发，截图可放大 |
+| `/honors` | 39 条荣誉分三层：代表性荣誉、学术与综合荣誉、完整荣誉档案（分类筛选、统一卡片、证书放大查看） |
 | `/ask` | 数字分身多轮问答（带引用与作品卡片）+ JD 匹配分析 |
 | `/contact` | 邮箱 / 电话 / 微信 / GitHub / 简历下载 / 二维码位 |
 | `/resume` | 内嵌正式简历 PDF，可下载 / 新窗口打开 |
@@ -140,40 +140,40 @@ LLM_MODEL=...
 
 `content/projects.json`。每个项目包含：
 
-- `context`：问题背景（3 条以内最好）
-- `decisions`：关键决策（`title / body / lesson`）
-- `flow`：链路步骤（3–5 步）
-- `charts`：数据图表；知识图谱用 `coverage / facts / zero / evidence`，合规用 `f1 / paraphrase / confidence`
-- `outcomes`、`boundaries`、`stack`、`links`
-- `gallery`：截图位。导入真实截图后加 `"src": "/images/works/xxx.png"`，页面会自动从占位图切换成图片。
+- `positioning`：目标用户（who / scene / pain）、需求拆解、已有做法与不足
+- `solution`：产品架构（`architecture`）、用户使用流程（`userFlow`）、功能模块（`modules`）
+- `decisions`：关键决策（`tag / title / body / lesson`）
+- `metricGroups`：分组指标口径（构建总量 / 过程指标 / 端到端问答等，不混用）
+- `charts`：数据图表；知识图谱用 `coverage / zero`，合规用 `f1 / paraphrase / confidence`
+- `outcomes`、`iterations`、`stack`、`links`、`statusTag`、`dataNote`
+- 产品界面示意由 `components/ProjectShowcase.tsx` 按 slug 渲染（示例数据均已标注）
 
-新增项目：在数组里加一项，`/works` 和 `/works/[slug]` 会自动生成（如果图表类型不同，在 `app/works/[slug]/page.tsx` 里加对应渲染）。
+新增项目：在数组里加一项，`/works` 和 `/works/[slug]` 会自动生成（如果展示组件不同，在 `ProjectShowcase.tsx` 里加对应渲染）。
 
 ### AI LAB
 
-`content/lab.json`。每个案例必须写清：
+`content/lab.json`。每个维度（产品 / Skill / Agent / 场景）下的每个案例必须写清：
 
-- `problem` 真实麻烦
-- `aiRole` AI 做了什么
-- `myRole` 我做了什么判断
-- `result` 有没有真的在用
-- `status` 当前状态（如「已上线到团队门户」「自用」）
+- `need` 真实需求 / `func` 做了什么功能 / `effect` 带来什么效果
+- `kindKey`：`ai`（AI 功能型）或 `assisted`（AI 辅助开发，运行时不带 AI）或 `skill`
+- `status` 当前状态
+- 可选：`image`（真实截图，按原比例展示、可放大）、`links`、`skills`、`comparison`（处理前后对比，须标明模拟数据）、`workflow`（工作流可视化步骤）
 
-不要只写工具名。
+不要只写工具名；不要公开具体商业活动、客户、销售、伙伴拓展、收入或私人业务信息。
 
 ### 荣誉
 
 源数据是桌面上的获奖统计表。重新导入：
 
 ```bash
-python scripts/import_honors.py "C:/Users/14374/Desktop/喻花花获奖统计 (1).xlsx"
+python scripts/import_honors.py "<获奖统计.xlsx 路径>"
 ```
 
 脚本会：
 
 1. 读「获奖记录」工作表，自动分类（竞赛 / 科研 / 奖学金 / 证书）；
 2. 从 xlsx 的 drawing XML 里提取嵌入的证书图片，压缩到 `public/honors/`；
-3. 生成 `content/honors.json`。
+3. 生成 `content/honors.json`（`representative` 指定代表性荣誉，`rankings` 为无证书的学业排名条目）。
 
 需要 Python + `openpyxl` + `Pillow`。如果只改文字，也可以直接改 `content/honors.json`。
 

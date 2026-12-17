@@ -17,7 +17,7 @@ for (const dimension of lab.dimensions) {
 
 const HONOR_SHORT: Record<string, string> = {
   "H-24": "ICPC 中国西北省赛 金牌",
-  "H-09": "中国大学生程序设计竞赛重庆站 银奖",
+  "H-09": "CCPC 女生专场 银奖（重庆）",
   "H-15": "第十四届蓝桥杯 全国三等奖",
   "H-23": "国家励志奖学金",
 };
@@ -36,7 +36,7 @@ const experience = [
   {
     year: "2021 — 2025",
     title: "广西师范大学 · 软件工程本科",
-    text: "学院推免第一，保研至中南大学；ACM 算法竞赛校队主力，ICPC 中国西北省赛金牌、CCPC 重庆站银牌。",
+    text: "学院推免第一，保研至中南大学；ACM 算法竞赛校队主力，ICPC 中国西北省赛金牌、CCPC 女生专场银奖。",
   },
   {
     year: "2023 — 2024",
@@ -46,7 +46,7 @@ const experience = [
   {
     year: "2025 — 2026",
     title: "AI 项目与产品",
-    text: "材料知识图谱与智能检索（2,725 篇论文 / 18,539 条可溯源事实）；金融营销文案智能审核（混合链路 F1 0.964）。",
+    text: "材料知识图谱与智能检索（2,725 篇论文 / 18,539 条可溯源事实）；金融营销文案智能审核（离线评测混合链路 F1 0.964）。",
   },
 ];
 
@@ -209,7 +209,7 @@ export default function HomePage() {
                   </div>
                   <div className="works-hero__foot">
                     <span style={{ fontSize: 11, letterSpacing: ".08em", fontWeight: 700 }}>
-                      {p.slug === "knowledge-graph" ? "条可溯源事实 · 2,725 篇论文" : "混合链路 F1 · 126 条评测集"}
+                      {p.slug === "knowledge-graph" ? "条可溯源事实 · 2,725 篇论文" : "离线评测混合链路 F1 · 126 条评测集"}
                     </span>
                     <Link href={`/works/${p.slug}`} className="round-arrow" aria-label={`阅读${p.title}`}>
                       ↗

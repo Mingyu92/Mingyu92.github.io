@@ -80,6 +80,21 @@ export type LabSkill = {
   desc: string;
 };
 
+export type LabComparison = {
+  badge: string;
+  title: string;
+  beforeLabel: string;
+  before: string[];
+  afterLabel: string;
+  after: string[];
+};
+
+export type LabWorkflow = {
+  title: string;
+  steps: { label: string; text: string }[];
+  note?: string;
+};
+
 export type LabItem = {
   id: string;
   title: string;
@@ -87,12 +102,19 @@ export type LabItem = {
   kindKey: "ai" | "assisted" | "skill";
   oneLine: string;
   homeLine?: string;
+  need?: string;
+  func?: string;
+  effect?: string;
   tags: string[];
   status: string;
   links?: LabLink[];
   image?: LabImage;
   skills?: LabSkill[];
+  comparison?: LabComparison;
+  workflow?: LabWorkflow;
 };
+
+export type LabKindLegend = { kindKey: string; label: string; desc: string };
 
 export type LabDimension = {
   id: string;
@@ -103,6 +125,7 @@ export type LabDimension = {
   summary: string;
   stat?: { value: string; label: string };
   note?: string;
+  kindLegend?: LabKindLegend[];
   items: LabItem[];
 };
 

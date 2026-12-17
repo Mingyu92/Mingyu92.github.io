@@ -5,7 +5,7 @@ import { projects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "核心项目",
-  description: "材料知识图谱与智能检索、金融营销文案智能审核：需求、关键决策、实验数据与成果。",
+  description: "材料知识图谱与智能检索、金融营销文案智能审核：产品定位与用户需求、产品方案、关键产品决策、真实产品展示、成果与后续迭代。",
 };
 
 export default function WorksPage() {
@@ -19,9 +19,9 @@ export default function WorksPage() {
           </h1>
           <p className="works-page__intro">
             <span>
-              两个项目，一套相同的方法：先把模糊需求变成可验收的口径，再用评测和证据证明它成立。
+              两个项目，同一套产品方法：先定义用户与需求，再定可验收的口径和方案，用数据验证，并如实说明边界。
               <br />
-              下面不是成果清单，是决策记录——包括被作废的指标和还没解决的部分。
+              下面按「用户需求 — 产品方案 — 关键决策 — 产品展示 — 成果 — 后续迭代」展开。
             </span>
             <span style={{ opacity: 0.55, fontFamily: "var(--sans)", fontSize: 11, letterSpacing: ".08em" }}>
               02 CASES / 2025—2026
@@ -83,7 +83,7 @@ export default function WorksPage() {
             <div>
               <span className="kicker">MORE EXPERIMENTS</span>
               <p style={{ marginTop: 10, fontSize: 14, opacity: 0.7 }}>
-                AI 实验室里还有 11 个用 AI 做出来的真实工具与教学案例。
+                AI 实验室里还有四个维度、16 件作品与 10 个自研 Skill。
               </p>
             </div>
             <Link href="/lab" className="btn">

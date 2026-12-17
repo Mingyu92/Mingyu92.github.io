@@ -7,7 +7,7 @@
 | `site.json` | 姓名、定位、状态、联系方式、导航、简历 PDF、跑马灯 |
 | `about.json` | 关于页：介绍、教育、时间线、特点、优势、照片、Now |
 | `projects.json` | 两个核心案例：背景、决策、链路、图表数据、成果、边界、截图位 |
-| `lab.json` | AI LAB 的 11 个案例与分类 |
+| `lab.json` | AI LAB 四个维度、16 件作品、10 个自研 Skill、3 条工作流 |
 | `honors.json` | 荣誉墙（由 `scripts/import_honors.py` 生成；可直接改） |
 | `knowledge/*.md` | ASK ME 的知识库片段 |
 
