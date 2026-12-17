@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import { CompareChart, ConfidenceChart, F1Chart, ParaphraseChart } from "@/components/CaseCharts";
 import ProjectShowcase from "@/components/ProjectShowcase";
+import CaseToc from "@/components/CaseToc";
 import {
   AgentDesign,
   AtAGlance,
@@ -56,6 +57,32 @@ export default async function CasePage({ params }: { params: Params }) {
   let sectionIndex = 0;
   const sectionNo = () => String(++sectionIndex).padStart(2, "0");
 
+  const tocItems = isKg
+    ? [
+        { id: "needs", label: "用户与需求" },
+        { id: "landscape", label: "竞品格局" },
+        { id: "scenario", label: "NiTi 场景" },
+        { id: "solution", label: "产品方案" },
+        { id: "agent", label: "Agent 设计" },
+        { id: "decisions", label: "关键决策" },
+        { id: "eval", label: "评测与策略" },
+        { id: "showcase", label: "展示证据" },
+        { id: "outcomes", label: "成果" },
+        { id: "next", label: "下一步" },
+      ]
+    : [
+        { id: "needs", label: "背景与需求" },
+        { id: "layers", label: "三层要求" },
+        { id: "solution", label: "产品方案" },
+        { id: "workflow", label: "审核流程" },
+        { id: "strategy", label: "审核策略" },
+        { id: "decisions", label: "关键决策" },
+        { id: "eval", label: "离线评测" },
+        { id: "showcase", label: "评测样例" },
+        { id: "outcomes", label: "成果" },
+        { id: "next", label: "下一步" },
+      ];
+
   return (
     <div className={`case-study case-study--${p.theme}`}>
       <section className={`case-hero case-hero--${p.theme}`}>
@@ -101,8 +128,10 @@ export default async function CasePage({ params }: { params: Params }) {
         </div>
       </section>
 
+      <CaseToc items={tocItems} />
+
       {/* 01 Users & needs */}
-      <section className="case-section">
+      <section className="case-section" id="needs">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / USERS &amp; NEEDS</span>
@@ -169,7 +198,7 @@ export default async function CasePage({ params }: { params: Params }) {
       </section>
 
       {isKg && p.landscape ? (
-        <section className="case-section">
+        <section className="case-section" id="landscape">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / LANDSCAPE</span>
@@ -185,7 +214,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {isKg && p.scenario ? (
-        <section className="case-section">
+        <section className="case-section" id="scenario">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / SCENARIO</span>
@@ -201,7 +230,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {isCompliance && p.complianceLayers ? (
-        <section className="case-section">
+        <section className="case-section" id="layers">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / REQUIREMENTS</span>
@@ -217,7 +246,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {/* Solution */}
-      <section className="case-section">
+      <section className="case-section" id="solution">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / PRODUCT SOLUTION</span>
@@ -280,7 +309,7 @@ export default async function CasePage({ params }: { params: Params }) {
       </section>
 
       {isCompliance && p.lifecycle ? (
-        <section className="case-section">
+        <section className="case-section" id="workflow">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / WORKFLOW</span>
@@ -296,7 +325,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {isCompliance && p.strategy ? (
-        <section className="case-section">
+        <section className="case-section" id="strategy">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / REVIEW STRATEGY</span>
@@ -328,7 +357,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {/* Decisions */}
-      <section className="case-section">
+      <section className="case-section" id="decisions">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / PRODUCT DECISIONS</span>
@@ -370,7 +399,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {isCompliance ? (
-        <section className="case-section">
+        <section className="case-section" id="eval">
           <div className="wrap case-grid">
             <div className="case-label">
               <span className="kicker">{sectionNo()} / EVALUATION</span>
@@ -456,7 +485,7 @@ export default async function CasePage({ params }: { params: Params }) {
       ) : null}
 
       {/* Product showcase */}
-      <section className="case-section">
+      <section className="case-section" id="showcase">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / PRODUCT SHOWCASE</span>
@@ -470,7 +499,7 @@ export default async function CasePage({ params }: { params: Params }) {
       </section>
 
       {/* Outcomes */}
-      <section className="case-section">
+      <section className="case-section" id="outcomes">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / OUTCOMES</span>
@@ -554,7 +583,7 @@ export default async function CasePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="case-section">
+      <section className="case-section" id="next">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / NEXT</span>
@@ -572,7 +601,7 @@ export default async function CasePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <section className="case-section">
+      <section className="case-section" id="stack">
         <div className="wrap case-grid">
           <div className="case-label">
             <span className="kicker">{sectionNo()} / STACK</span>

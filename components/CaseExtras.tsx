@@ -197,6 +197,32 @@ export function AgentDesign({ data }: { data: any }) {
         工具注册表还提供 kg_measurements / kg_top_materials 等只读入口；上面的 4 类覆盖实际联调中观察到的调用形态。所有工具只读，不写图。
       </p>
 
+      {data.liveSample ? (
+        <div className="live-sample">
+          <div className="live-sample__head">
+            <span className="tag tag--yellow">LIVE API</span>
+            <h4>{data.liveSample.title}</h4>
+          </div>
+          <p className="case-fineprint">{data.liveSample.note}</p>
+          <code className="live-sample__req">{data.liveSample.request}</code>
+          <div className="live-sample__meta">
+            {data.liveSample.meta.map((m: any) => (
+              <span key={m.k}><b>{m.k}</b>{m.v}</span>
+            ))}
+          </div>
+          <dl className="live-sample__row">
+            <div><dt>material / effect</dt><dd>{data.liveSample.row.material} · {data.liveSample.row.effect}</dd></div>
+            <div><dt>metric / value</dt><dd>{data.liveSample.row.metric} = <b>{data.liveSample.row.value}</b></dd></div>
+            <div><dt>condition</dt><dd>{data.liveSample.row.condition}</dd></div>
+            <div><dt>review / doi</dt><dd>{data.liveSample.row.review} · {data.liveSample.row.doi}</dd></div>
+            <div className="live-sample__evidence">
+              <dt>evidence</dt>
+              <dd>“{data.liveSample.row.evidence}”<em>{data.liveSample.row.evidence_id}</em></dd>
+            </div>
+          </dl>
+        </div>
+      ) : null}
+
       <h3 className="case-subhead">调用流程：从问题到受约束的回答</h3>
       <div className="flow agent-flow">
         {data.flow.map((s: any) => (

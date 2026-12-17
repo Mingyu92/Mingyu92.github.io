@@ -636,7 +636,45 @@
             "text": "工具接入与引用链路打通；但放宽条件、把 5/22 条说成 Top 5、把 5 条状态推广到 22 条等失败，要求上线前补回答校验。"
           }
         ],
-        "statusLine": "当前状态（2026-12）：工具接口 /agent/kg/* 已在课题组智能体运行时中完成本地接入，2026-10-28 浏览器 → Gateway → KG 联调跑通；远端部署未验证；答案层约束校验未通过验收 → 结论：部分通过，未作为对外答案发布。"
+        "statusLine": "当前状态（2026-12）：工具接口 /agent/kg/* 已在课题组智能体运行时中完成本地接入，2026-10-28 浏览器 → Gateway → KG 联调跑通；远端部署未验证；答案层约束校验未通过验收 → 结论：部分通过，未作为对外答案发布。",
+        "liveSample": {
+          "title": "真实工具返回（节选）",
+          "note": "2026-12-17 用最新条件绑定快照启动 KG API，实际调用 kg_scientific_query 的返回；只截取展示字段，数值、证据句与 ID 未改动。truncated=true 表示本页只取前 3 条，不代表全库排名。该快照可信测量 2,957 条，与顶部 11-10 构建总量不是同一口径。",
+          "request": "POST /agent/kg/scientific-query  ·  {\"materials\":[\"NiTi\"],\"metrics\":[\"adiabatic temperature change\"],\"effect\":\"elastocaloric effect\",\"operation\":\"search\",\"limit\":3}",
+          "meta": [
+            {
+              "k": "tool",
+              "v": "kg_scientific_query"
+            },
+            {
+              "k": "status",
+              "v": "ok"
+            },
+            {
+              "k": "count",
+              "v": "3 / total_count 28"
+            },
+            {
+              "k": "truncated",
+              "v": "true"
+            },
+            {
+              "k": "snapshot",
+              "v": "..._20261217_condition_bound"
+            }
+          ],
+          "row": {
+            "material": "NiTi",
+            "effect": "elastocaloric effect",
+            "metric": "ΔTad · adiabatic temperature change",
+            "value": "17 K",
+            "condition": "stress 650 MPa",
+            "review": "auto_verified",
+            "doi": "arxiv:1506.01677v1",
+            "evidence_id": "llm_evidence_a0b9e46c9092",
+            "evidence": "Thus, in NiTi it was obtained that ∆T = 17 K under the tensile stress of σ ≈650 MPa [1] and ∆T = 40 K at σ ≈800 MPa [2]."
+          }
+        }
       },
       "evals": {
         "title": "评测与 AI 产品策略：四个尺子，不混着报",

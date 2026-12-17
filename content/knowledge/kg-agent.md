@@ -17,3 +17,5 @@ weight: 1.5
 联调证据（2026-10-28）：本地浏览器 → Vite 代理 → Gateway → KG CSV 服务跑通，页面显示工具事件、数值、证据、审核状态与版本，刷新后可以恢复。故障注入时停掉 KG，工具返回 transport_error，回答能区分连接失败与无匹配；但网页曾把业务失败标成 Completed。
 
 答案验收没有通过：一次追问把「约 294 K」自作主张改成 292–296 K，随后又删掉温度约束；另一次把返回的 5/22 条说成「Top 5」，还把 5 条记录的状态推广到 22 条。结论：工具接入只是第一步，发布前必须做约束保真和引用校验。生产部署、登录、固定快照 30 题验收与领域专家金标仍未验证。
+
+真实工具返回样例（2026-12-17，最新条件绑定快照 professional_paper_completion_20261217_condition_bound）：调用 kg_scientific_query，参数为材料 NiTi、指标 adiabatic temperature change、效应 elastocaloric effect、operation search、limit 3。返回 status=ok、count=3 / total_count=28、truncated=true；首条为 17 K，应力 650 MPa，review_status=auto_verified，DOI arxiv:1506.01677v1，evidence_id llm_evidence_a0b9e46c9092，证据句为“Thus, in NiTi it was obtained that ∆T = 17 K under the tensile stress of σ ≈650 MPa [1]”。truncated=true 只表示当前页取前 3 条，不是全库排名；该快照可信测量 2,957 条，与顶部 11-10 构建总量口径不同。
