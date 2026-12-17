@@ -37,9 +37,9 @@ Node 版本建议 20+（本机 24 已验证）。
 | `/` | 首屏 SHIYUAN、求职定位、两个核心项目、AI LAB 入口、ASK ME、荣誉、联系 |
 | `/about` | 个人介绍、教育、成长时间线、工作方式、核心优势、现在在做什么 |
 | `/works` | 两个核心项目的案例索引 |
-| `/works/knowledge-graph` | 材料知识图谱：产品定位与用户需求、产品架构与流程、5 个关键决策、产品界面示意、分组指标口径、成果、后续迭代 |
-| `/works/compliance` | 金融合规审核（离线评测 个人项目）：用户需求、审核链路、关键决策、审核结果示意、指标口径、成果、后续迭代 |
-| `/lab` | 四个维度（产品设计与开发 / Skill 创作 / Agent 与自动化 / 科研与教学）：16 件作品、10 个自研 Skill、3 条工作流；每件写清需求 / 功能 / 效果，区分 AI 功能型与 AI 辅助开发，截图可放大 |
+| `/works/knowledge-graph` | 材料知识图谱：用户需求与证据、竞品格局、NiTi 场景示意、产品方案、Agent 产品设计、关键决策、评测与 Bad Case、界面示意、指标口径、成果、迭代 |
+| `/works/compliance` | 金融合规审核（离线评测 个人项目）：业务背景、三层合规要求、产品方案、事前/事中/事后流程、审核策略、关键决策、离线评测、评测结果示意、成果、迭代 |
+| `/lab` | 四个维度（产品设计与开发 / Skill 创作 / Agent 与自动化 / AI × 专业场景）：16 件作品、10 个自研 Skill（功能型 6 / 辅助型 4）、3 条工作流；每件写清需求 / 功能 / 效果，区分 AI 功能型与 AI 辅助开发，截图可放大 |
 | `/honors` | 39 条荣誉分三层：代表性荣誉、学术与综合荣誉、完整荣誉档案（分类筛选、统一卡片、证书放大查看） |
 | `/ask` | 数字分身多轮问答（带引用与作品卡片）+ JD 匹配分析 |
 | `/contact` | 邮箱 / 电话 / 微信 / GitHub / 简历下载 / 二维码位 |
@@ -146,6 +146,7 @@ LLM_MODEL=...
 - `metricGroups`：分组指标口径（构建总量 / 过程指标 / 端到端问答等，不混用）
 - `charts`：数据图表；知识图谱用 `coverage / zero`，合规用 `f1 / paraphrase / confidence`
 - `outcomes`、`iterations`、`stack`、`links`、`statusTag`、`dataNote`
+- 可选深挖字段：`atAGlance`、`scopeNote`、`demandEvidence`、`scenario`、`landscape`、`agent`、`evals`（KG）；`background`、`complianceLayers`、`lifecycle`、`strategy`（合规）；由 `components/CaseExtras.tsx` 渲染
 - 产品界面示意由 `components/ProjectShowcase.tsx` 按 slug 渲染（示例数据均已标注）
 
 新增项目：在数组里加一项，`/works` 和 `/works/[slug]` 会自动生成（如果展示组件不同，在 `ProjectShowcase.tsx` 里加对应渲染）。
@@ -157,7 +158,7 @@ LLM_MODEL=...
 - `need` 真实需求 / `func` 做了什么功能 / `effect` 带来什么效果
 - `kindKey`：`ai`（AI 功能型）或 `assisted`（AI 辅助开发，运行时不带 AI）或 `skill`
 - `status` 当前状态
-- 可选：`image`（真实截图，按原比例展示、可放大）、`links`、`skills`、`comparison`（处理前后对比，须标明模拟数据）、`workflow`（工作流可视化步骤）
+- 可选：`image`（真实截图，按原比例展示、可放大）、`links`、`skills`（可带 `role: "功能型" | "辅助型"`）、`skillRoleSummary`、`comparison`（处理前后对比，须标明模拟数据）、`workflow`（工作流可视化步骤）
 
 不要只写工具名；不要公开具体商业活动、客户、销售、伙伴拓展、收入或私人业务信息。
 

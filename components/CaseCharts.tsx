@@ -229,3 +229,43 @@ export function ConfidenceChart({
     </div>
   );
 }
+
+export function RankBars({
+  title,
+  items,
+  note,
+  tag = "越高越好",
+}: {
+  title: string;
+  items: { label: string; value: number; display: string; highlight?: boolean }[];
+  note?: string;
+  tag?: string;
+}) {
+  const { ref, inView } = useInView<HTMLDivElement>();
+  return (
+    <div className="chart-card" ref={ref}>
+      <div className="chart-card__head">
+        <h3>{title}</h3>
+        <span className="tag tag--orange">{tag}</span>
+      </div>
+      <div className="f1-bars rank-bars">
+        {items.map((d, i) => (
+          <div key={d.label} className={`f1-row ${d.highlight ? "is-highlight" : ""}`}>
+            <span className="f1-label">{d.label}</span>
+            <div className="bar-track">
+              <div
+                className="bar-fill"
+                style={{
+                  width: inView ? `${Math.min(100, Math.max(0, d.value))}%` : 0,
+                  transitionDelay: `${i * 80}ms`,
+                }}
+              />
+            </div>
+            <span className="f1-val">{d.display}</span>
+          </div>
+        ))}
+      </div>
+      {note ? <p className="chart-card__note">{note}</p> : null}
+    </div>
+  );
+}

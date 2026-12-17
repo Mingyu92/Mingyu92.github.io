@@ -124,6 +124,13 @@ function LabCard({
       <h3>{item.title}</h3>
       <p className="lab-item__line">{item.oneLine}</p>
 
+      {item.skillRoleSummary ? (
+        <div className="lab-skill-mix">
+          <b>Skill 构成</b>
+          <span>{item.skillRoleSummary}</span>
+        </div>
+      ) : null}
+
       <LabBrief item={item} />
       <LabWorkflow item={item} />
       <LabComparison item={item} />
@@ -147,7 +154,12 @@ function LabCard({
           {item.skills.map((skill) => (
             <li key={skill.name}>
               <code>{skill.name}</code>
-              <span>{skill.desc}</span>
+              <div className="lab-skill-desc">
+                {skill.role ? (
+                  <em className={`lab-skill-role ${skill.role === "辅助型" ? "is-aux" : "is-func"}`}>{skill.role}</em>
+                ) : null}
+                <span>{skill.desc}</span>
+              </div>
             </li>
           ))}
         </ul>

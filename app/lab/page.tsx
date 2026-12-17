@@ -5,7 +5,7 @@ import { lab } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "AI LAB",
-  description: "按产品设计与开发、Skill 创作、Agent 与自动化、AI × 专业场景（科研与教学）四个维度整理的 AI 实践：真实作品、10 个自研 Skill，区分 AI 功能型与 AI 辅助开发。",
+  description: "按产品设计与开发、Skill 创作、Agent 与自动化、AI × 专业场景四个维度整理的 AI 实践：16 件作品、10 个自研 Skill，区分功能型/辅助型 Skill 与 AI 功能型/AI 辅助开发。",
 };
 
 export default function LabPage() {

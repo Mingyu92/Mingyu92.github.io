@@ -6,7 +6,7 @@ import { about, site, lab } from "@/lib/content";
 export const metadata: Metadata = {
   title: "关于我",
   description:
-    "喻诗媛：中南大学电子信息硕士（2028 届），软件工程本科，ACM 算法竞赛出身，近四年算法竞赛教学经验；做科研、教学与 AI 产品，喜欢亲手把想法做成产品。",
+    "喻诗媛：技术型 AI 产品经理，主攻 Agent 产品与 AI 产品策略。中南大学电子信息硕士（2028 届），软件工程本科，ACM/ICPC 中国西北省赛金牌；两个 0→1 AI 案例与近四年算法竞赛教学经历。",
 };
 
 const practiceCases = about.practiceIds

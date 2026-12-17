@@ -78,6 +78,7 @@ export type LabImage = {
 export type LabSkill = {
   name: string;
   desc: string;
+  role?: "功能型" | "辅助型";
 };
 
 export type LabComparison = {
@@ -110,6 +111,7 @@ export type LabItem = {
   links?: LabLink[];
   image?: LabImage;
   skills?: LabSkill[];
+  skillRoleSummary?: string;
   comparison?: LabComparison;
   workflow?: LabWorkflow;
 };

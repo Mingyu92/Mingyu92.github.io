@@ -5,40 +5,39 @@ import { useState } from "react";
 
 const PRESETS = [
   {
-    q: "她做过哪些 AI 产品？",
+    q: "她做过什么 Agent 产品实践？",
     a: (
       <>
-        课题组的图谱可视化探索页、「一站到底」团队答题页、性格计分表网页版、算法竞赛备课工作流、每天在用的个人工作台，还有这套求职事实库和这个网站。它们大多是她用
-        Claude Code 等工具，从设计到上线亲手做出来的。
+        她把材料知识图谱整理成 4 类只读调用形态接进科研 Agent，把输入输出、拒答与失败状态写成产品边界，并跑过
+        浏览器 → Gateway → KG 的真实联调。她也把「模型放宽条件、把截断结果说成 Top 5」这类失败当成产品问题，要求发布前做约束校验。
         <br />
-        <Link href="/lab" className="arrow-link" style={{ marginTop: 12 }}>
-          看 AI 实践 ↗
+        <Link href="/works/knowledge-graph#agent" className="arrow-link" style={{ marginTop: 12 }}>
+          看 Agent 产品设计 ↗
         </Link>
       </>
     ),
   },
   {
-    q: "她的算法竞赛教学经历？",
+    q: "她怎么判断一个 AI 方案是否有效？",
     a: (
       <>
-        从本科期间开始教 C++ 和算法竞赛，近四年，累计指导约 200 名学生（个人估算）。曾任北京小盒科技、深圳码音教育、上海稚力堡教育等机构的 C++ 算法主讲、CSP-J
-        普及组主讲和集训老师，指导多名学生通过 GESP 考级、CSP-J 初赛并进入复赛。
+        先定尺子，再报数。知识图谱项目用 1,995 题冻结测试、消融和 320 题公平对照，分开报检索命中、约束满足、给定计划执行和端到端准确率；合规项目自建 126 条主集 + 29
+        条改述集，发现规则高分来自同源构造后主动作废，并把 Bad Case 归因到对应层。
         <br />
-        <Link href="/about" className="arrow-link" style={{ marginTop: 12 }}>
-          看完整关于我 ↗
+        <Link href="/works/knowledge-graph#eval" className="arrow-link" style={{ marginTop: 12 }}>
+          看评测与策略 ↗
         </Link>
       </>
     ),
   },
   {
-    q: "为什么适合做 AI 产品经理？",
+    q: "为什么适合做 Agent 产品 / AI 产品策略？",
     a: (
       <>
-        她做过两个完整的 AI 项目：材料知识图谱（2,725 篇论文、18,539 条可溯源事实）和金融营销文案审核（混合链路 F1 0.964）。ACM
-        竞赛和 Python / C++ 工程能力让她能自己验证和实现想法；近四年的教学让她长期面对真实学生，习惯从对方的问题出发调整方案。
+        两个 0→1 项目分别对应 Agent 工具/证据链和 B 端审核策略：材料知识图谱 2,725 篇论文、18,539 条可溯源事实，并完成本地科研 Agent 工具接入；金融合规依据公开法规归纳出 7 类可判定事项，离线混合链路 F1 首跑 0.964 / 复跑 0.958。软件工程本科 + 985 电子信息硕士 + ACM 竞赛背景，让她能自己写代码验证方案。
         <br />
-        <Link href="/about" className="arrow-link" style={{ marginTop: 12 }}>
-          了解她的经历 ↗
+        <Link href="/works" className="arrow-link" style={{ marginTop: 12 }}>
+          读两个完整案例 ↗
         </Link>
       </>
     ),

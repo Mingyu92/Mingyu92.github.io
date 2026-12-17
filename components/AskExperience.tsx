@@ -9,10 +9,10 @@ type Turn = { role: "user" | "assistant"; content: string; sources?: SourceCard[
 
 const SUGGESTIONS = [
   "用三句话介绍你自己",
-  "知识图谱项目里最难的决定是什么？",
+  "知识图谱是怎么接进科研 Agent 的？",
+  "1,995 题评测和检索命中率有什么区别？",
   "合规项目为什么要另建改述集？",
-  "你怎么判断一个 AI 方案是否可信？",
-  "你用过哪些 AI 工具，具体做了什么？",
+  "电卡排名错误是怎么发现的？",
   "你目前最缺的能力是什么？",
 ];
 
@@ -410,32 +410,43 @@ export default function AskExperience({
 
           {match && (
             <div className="jd-result">
-              <div className="jd-score">
-                <b>{match.score}</b>
-                <p>
-                  {match.verdict}
-                  <br />
-                  <span style={{ fontSize: 10, opacity: 0.55 }}>
-                    {match.demo ? "演示模式 · 关键词匹配" : "模型分析 · 依据站内证据"}
-                  </span>
-                </p>
-              </div>
-
-              <div className="jd-block">
-                <h3>分维度评估</h3>
-                {match.dimensions.map((d) => (
-                  <div className="dim-row" key={d.name}>
-                    <span>{d.name}</span>
-                    <div className="bar-track">
-                      <div
-                        className={`bar-fill ${d.score >= 75 ? "" : "bar-fill--yellow"}`}
-                        style={{ width: `${d.score}%` }}
-                      />
-                    </div>
-                    <b>{d.score}</b>
+              {match.demo ? (
+                <div className="jd-block jd-demo-note">
+                  <h3>演示模式说明</h3>
+                  <p>
+                    线上静态版没有配置模型密钥：这里只按关键词把 JD 与站内证据做对照，不生成匹配分，也不作录用判断。下方仅保留可核对的匹配证据、能力缺口与建议追问。
+                  </p>
+                </div>
+              ) : (
+                <>
+                  <div className="jd-score">
+                    <b>{match.score}</b>
+                    <p>
+                      {match.verdict}
+                      <br />
+                      <span style={{ fontSize: 10, opacity: 0.55 }}>
+                        {match.demo ? "演示模式 · 关键词匹配" : "模型分析 · 依据站内证据"}
+                      </span>
+                    </p>
                   </div>
-                ))}
-              </div>
+
+                  <div className="jd-block">
+                    <h3>分维度评估</h3>
+                    {match.dimensions.map((d) => (
+                      <div className="dim-row" key={d.name}>
+                        <span>{d.name}</span>
+                        <div className="bar-track">
+                          <div
+                            className={`bar-fill ${d.score >= 75 ? "" : "bar-fill--yellow"}`}
+                            style={{ width: `${d.score}%` }}
+                          />
+                        </div>
+                        <b>{d.score}</b>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
 
               <div className="jd-block">
                 <h3>匹配证据</h3>

@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     template: "%s — SHIYUAN",
   },
   description:
-    "喻诗媛的个人网站：技术型 AI 产品经理 / AI Builder，中南大学电子信息硕士（2028 届），近四年算法竞赛教学经验。AI 产品作品、科研与项目经历，以及一个可以追问的数字分身。",
+    "喻诗媛的个人作品集：技术型 AI 产品经理，主攻 Agent 产品与 AI 产品策略，中南大学电子信息硕士（2028 届）。两个 0→1 案例：材料知识图谱完成本地科研 Agent 工具接入、金融营销文案合规审核；含评测、Bad Case 归因与 AI 实践。",
   keywords: [
     "喻诗媛",
     "SHIYUAN",
     "AI 产品经理",
+    "Agent 产品经理",
+    "AI 产品策略",
     "AI PM",
     "简历",
     "作品集",
@@ -64,7 +66,7 @@ const jsonLd = {
     { "@type": "CollegeOrUniversity", name: "中南大学" },
     { "@type": "CollegeOrUniversity", name: "广西师范大学" },
   ],
-  knowsAbout: ["AI 产品设计", "大模型应用", "知识图谱", "检索增强生成", "Prompt Engineering", "Python", "算法竞赛教学"],
+  knowsAbout: ["Agent 产品设计", "AI 评测与策略", "知识图谱", "检索增强生成", "B 端 AI 产品", "金融合规审核", "Python", "算法竞赛教学"],
   sameAs: ["https://github.com/Mingyu92"],
 };
 
